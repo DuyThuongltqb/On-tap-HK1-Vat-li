@@ -1,0 +1,403 @@
+{
+  "title": "Đề kiểm tra Cuối kỳ I (2026–2027) — Môn Vật lí 11 — Đề số 02",
+  "durationMinutes": 45,
+  "sections": [
+    {
+      "id": "part1",
+      "name": "Phần I: Câu trắc nghiệm nhiều phương án lựa chọn (16 câu × 0,25đ = 4,0đ)",
+      "short": "Phần I"
+    },
+    {
+      "id": "part2",
+      "name": "Phần II: Câu trắc nghiệm đúng – sai (2 câu × 1,0đ = 2,0đ)",
+      "short": "Phần II"
+    },
+    {
+      "id": "part3",
+      "name": "Phần III: Câu trắc nghiệm trả lời ngắn (4 câu × 0,25đ = 1,0đ)",
+      "short": "Phần III"
+    },
+    {
+      "id": "part4",
+      "name": "Phần IV: Tự luận (3 câu × 1,0đ = 3,0đ)",
+      "short": "Phần IV"
+    }
+  ],
+  "questions": [
+    {
+      "id": "p1_q1",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Tần số của dao động điều hòa là",
+      "options": [
+        "khoảng thời gian để vật đi từ biên này sang biên kia.",
+        "quãng đường vật đi được trong một giây.",
+        "số dao động toàn phần vật thực hiện được trong một giây.",
+        "góc quét được của vectơ quay trong một chu kì."
+      ],
+      "answer": 2,
+      "explain": "Tần số \\(f\\) của dao động điều hòa là số dao động toàn phần vật thực hiện được trong một giây."
+    },
+    {
+      "id": "p1_q2",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Một vật dao động điều hòa với tần số góc \\(\\omega\\). Hệ thức liên hệ giữa gia tốc tức thời \\(a\\) và li độ tức thời \\(x\\) của vật là",
+      "options": [
+        "\\(a = \\omega x.\\)",
+        "\\(a = \\omega^2 x.\\)",
+        "\\(a = -\\omega x.\\)",
+        "\\(a = -\\omega^2 x.\\)"
+      ],
+      "answer": 3,
+      "explain": "Trong dao động điều hòa, gia tốc tức thời liên hệ với li độ qua hệ thức \\(a = -\\omega^2 x\\)."
+    },
+    {
+      "id": "p1_q3",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Một con lắc lò xo có độ cứng \\(k\\) đang dao động điều hòa theo phương ngang. Khi vật ở vị trí có li độ \\(x\\) thì thế năng đàn hồi \\(W_t\\) của con lắc là",
+      "options": [
+        "\\(W_t = \\dfrac{1}{2}kx^2.\\)",
+        "\\(W_t = kx^2.\\)",
+        "\\(W_t = \\dfrac{1}{2}kx.\\)",
+        "\\(W_t = 2kx^2.\\)"
+      ],
+      "answer": 0,
+      "explain": "Thế năng đàn hồi của con lắc lò xo nằm ngang tại li độ \\(x\\) là \\(W_t = \\dfrac{1}{2}kx^2\\)."
+    },
+    {
+      "id": "p1_q4",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Trường hợp nào sau đây là ví dụ thực tế của dao động cưỡng bức?",
+      "options": [
+        "Chiếc võng đung đưa yếu dần rồi dừng hẳn khi không có người đưa.",
+        "Thân xe buýt rung lên bần bật khi xe tạm dừng chờ đèn đỏ nhưng động cơ vẫn nổ máy.",
+        "Cành cây đu đưa vài lần rồi đứng yên sau một cơn gió thoáng qua.",
+        "Dây đàn guitar ngân rồi tắt dần sau khi gảy một lần."
+      ],
+      "answer": 1,
+      "explain": "Khi động cơ vẫn nổ máy, nó tác dụng ngoại lực tuần hoàn liên tục lên thân xe buýt, gây ra dao động cưỡng bức. Các trường hợp còn lại là dao động tắt dần."
+    },
+    {
+      "id": "p1_q5",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Cho đồ thị độ dịch chuyển – khoảng cách của một sóng cơ truyền trên dây tại một thời điểm như hình vẽ. Biên độ dao động của sóng này bằng",
+      "diagramSvg": "<svg viewBox=\"0 0 360 220\" class=\"w-full max-w-[380px] h-auto mx-auto bg-white rounded-lg border border-slate-200 p-1\" role=\"img\" aria-label=\"Đồ thị u-x Đề 02 Câu 5\">\n  <defs>\n    <marker id=\"arr_de2_p1q5\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0f172a\"/>\n    </marker>\n    <marker id=\"arrRed_de2_p1q5\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#dc2626\"/>\n    </marker>\n  </defs>\n  <line x1=\"46.0\" y1=\"158.0\" x2=\"302.0\" y2=\"158.0\" stroke=\"#cbd5e1\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/>\n  <line x1=\"46.0\" y1=\"131.0\" x2=\"302.0\" y2=\"131.0\" stroke=\"#e2e8f0\" stroke-dasharray=\"2 3\" stroke-width=\"1\"/>\n  <line x1=\"46.0\" y1=\"77.0\" x2=\"302.0\" y2=\"77.0\" stroke=\"#e2e8f0\" stroke-dasharray=\"2 3\" stroke-width=\"1\"/>\n  <line x1=\"46.0\" y1=\"50.0\" x2=\"302.0\" y2=\"50.0\" stroke=\"#cbd5e1\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/>\n  <line x1=\"78.0\" y1=\"42.0\" x2=\"78.0\" y2=\"166.0\" stroke=\"#e2e8f0\" stroke-width=\"0.9\"/>\n  <line x1=\"110.0\" y1=\"42.0\" x2=\"110.0\" y2=\"166.0\" stroke=\"#cbd5e1\" stroke-width=\"0.9\"/>\n  <line x1=\"142.0\" y1=\"42.0\" x2=\"142.0\" y2=\"166.0\" stroke=\"#e2e8f0\" stroke-width=\"0.9\"/>\n  <line x1=\"174.0\" y1=\"42.0\" x2=\"174.0\" y2=\"166.0\" stroke=\"#cbd5e1\" stroke-width=\"0.9\"/>\n  <line x1=\"206.0\" y1=\"42.0\" x2=\"206.0\" y2=\"166.0\" stroke=\"#e2e8f0\" stroke-width=\"0.9\"/>\n  <line x1=\"238.0\" y1=\"42.0\" x2=\"238.0\" y2=\"166.0\" stroke=\"#cbd5e1\" stroke-width=\"0.9\"/>\n  <line x1=\"270.0\" y1=\"42.0\" x2=\"270.0\" y2=\"166.0\" stroke=\"#e2e8f0\" stroke-width=\"0.9\"/>\n  <line x1=\"302.0\" y1=\"42.0\" x2=\"302.0\" y2=\"166.0\" stroke=\"#cbd5e1\" stroke-width=\"0.9\"/>\n  <line x1=\"36\" y1=\"104.0\" x2=\"334\" y2=\"104.0\" stroke=\"#0f172a\" stroke-width=\"1.4\" marker-end=\"url(#arr_de2_p1q5)\"/>\n  <line x1=\"46.0\" y1=\"184\" x2=\"46.0\" y2=\"20\" stroke=\"#0f172a\" stroke-width=\"1.4\" marker-end=\"url(#arr_de2_p1q5)\"/>\n  <text x=\"336\" y=\"96.0\" text-anchor=\"end\" font-size=\"11\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">x(cm)</text>\n  <text x=\"52.0\" y=\"22\" text-anchor=\"start\" font-size=\"11\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">u(cm)</text>\n  <text x=\"38\" y=\"108.0\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#334155\">0</text>\n  <line x1=\"43\" y1=\"50.0\" x2=\"49\" y2=\"50.0\" stroke=\"#0f172a\" stroke-width=\"1.1\"/>\n  <text x=\"38\" y=\"54.0\" text-anchor=\"end\" font-size=\"11\" font-weight=\"600\" fill=\"#0f172a\">5</text>\n  <line x1=\"43\" y1=\"158.0\" x2=\"49\" y2=\"158.0\" stroke=\"#0f172a\" stroke-width=\"1.1\"/>\n  <text x=\"38\" y=\"162.0\" text-anchor=\"end\" font-size=\"11\" font-weight=\"600\" fill=\"#0f172a\">-5</text>\n  <line x1=\"110.0\" y1=\"101.0\" x2=\"110.0\" y2=\"107.0\" stroke=\"#334155\" stroke-width=\"1.1\"/><text x=\"110.0\" y=\"121.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#1e293b\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">30</text><line x1=\"174.0\" y1=\"101.0\" x2=\"174.0\" y2=\"107.0\" stroke=\"#334155\" stroke-width=\"1.1\"/><text x=\"174.0\" y=\"121.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#1e293b\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">60</text><line x1=\"238.0\" y1=\"101.0\" x2=\"238.0\" y2=\"107.0\" stroke=\"#334155\" stroke-width=\"1.1\"/><text x=\"238.0\" y=\"121.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#1e293b\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">90</text><line x1=\"302.0\" y1=\"101.0\" x2=\"302.0\" y2=\"107.0\" stroke=\"#334155\" stroke-width=\"1.1\"/><text x=\"302.0\" y=\"121.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#1e293b\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">120</text>\n  <path d=\"M46.00,50.00 L47.28,50.11 L48.56,50.43 L49.84,50.96 L51.12,51.70 L52.40,52.64 L53.68,53.79 L54.96,55.14 L56.24,56.68 L57.52,58.41 L58.80,60.31 L60.08,62.39 L61.36,64.64 L62.64,67.03 L63.92,69.58 L65.20,72.26 L66.48,75.07 L67.76,77.99 L69.04,81.01 L70.32,84.12 L71.60,87.31 L72.88,90.57 L74.16,93.88 L75.44,97.23 L76.72,100.61 L78.00,104.00 L79.28,107.39 L80.56,110.77 L81.84,114.12 L83.12,117.43 L84.40,120.69 L85.68,123.88 L86.96,126.99 L88.24,130.01 L89.52,132.93 L90.80,135.74 L92.08,138.42 L93.36,140.97 L94.64,143.36 L95.92,145.61 L97.20,147.69 L98.48,149.59 L99.76,151.32 L101.04,152.86 L102.32,154.21 L103.60,155.36 L104.88,156.30 L106.16,157.04 L107.44,157.57 L108.72,157.89 L110.00,158.00 L111.28,157.89 L112.56,157.57 L113.84,157.04 L115.12,156.30 L116.40,155.36 L117.68,154.21 L118.96,152.86 L120.24,151.32 L121.52,149.59 L122.80,147.69 L124.08,145.61 L125.36,143.36 L126.64,140.97 L127.92,138.42 L129.20,135.74 L130.48,132.93 L131.76,130.01 L133.04,126.99 L134.32,123.88 L135.60,120.69 L136.88,117.43 L138.16,114.12 L139.44,110.77 L140.72,107.39 L142.00,104.00 L143.28,100.61 L144.56,97.23 L145.84,93.88 L147.12,90.57 L148.40,87.31 L149.68,84.12 L150.96,81.01 L152.24,77.99 L153.52,75.07 L154.80,72.26 L156.08,69.58 L157.36,67.03 L158.64,64.64 L159.92,62.39 L161.20,60.31 L162.48,58.41 L163.76,56.68 L165.04,55.14 L166.32,53.79 L167.60,52.64 L168.88,51.70 L170.16,50.96 L171.44,50.43 L172.72,50.11 L174.00,50.00 L175.28,50.11 L176.56,50.43 L177.84,50.96 L179.12,51.70 L180.40,52.64 L181.68,53.79 L182.96,55.14 L184.24,56.68 L185.52,58.41 L186.80,60.31 L188.08,62.39 L189.36,64.64 L190.64,67.03 L191.92,69.58 L193.20,72.26 L194.48,75.07 L195.76,77.99 L197.04,81.01 L198.32,84.12 L199.60,87.31 L200.88,90.57 L202.16,93.88 L203.44,97.23 L204.72,100.61 L206.00,104.00 L207.28,107.39 L208.56,110.77 L209.84,114.12 L211.12,117.43 L212.40,120.69 L213.68,123.88 L214.96,126.99 L216.24,130.01 L217.52,132.93 L218.80,135.74 L220.08,138.42 L221.36,140.97 L222.64,143.36 L223.92,145.61 L225.20,147.69 L226.48,149.59 L227.76,151.32 L229.04,152.86 L230.32,154.21 L231.60,155.36 L232.88,156.30 L234.16,157.04 L235.44,157.57 L236.72,157.89 L238.00,158.00 L239.28,157.89 L240.56,157.57 L241.84,157.04 L243.12,156.30 L244.40,155.36 L245.68,154.21 L246.96,152.86 L248.24,151.32 L249.52,149.59 L250.80,147.69 L252.08,145.61 L253.36,143.36 L254.64,140.97 L255.92,138.42 L257.20,135.74 L258.48,132.93 L259.76,130.01 L261.04,126.99 L262.32,123.88 L263.60,120.69 L264.88,117.43 L266.16,114.12 L267.44,110.77 L268.72,107.39 L270.00,104.00 L271.28,100.61 L272.56,97.23 L273.84,93.88 L275.12,90.57 L276.40,87.31 L277.68,84.12 L278.96,81.01 L280.24,77.99 L281.52,75.07 L282.80,72.26 L284.08,69.58 L285.36,67.03 L286.64,64.64 L287.92,62.39 L289.20,60.31 L290.48,58.41 L291.76,56.68 L293.04,55.14 L294.32,53.79 L295.60,52.64 L296.88,51.70 L298.16,50.96 L299.44,50.43 L300.72,50.11 L302.00,50.00\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  <line x1=\"120\" y1=\"194\" x2=\"255\" y2=\"194\" stroke=\"#dc2626\" stroke-width=\"1.5\" marker-end=\"url(#arrRed_de2_p1q5)\"/>\n  <text x=\"188\" y=\"210\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#dc2626\">phương truyền sóng</text>\n</svg>",
+      "options": [
+        "\\(5\\,\\text{cm}.\\)",
+        "\\(10\\,\\text{cm}.\\)",
+        "\\(60\\,\\text{cm}.\\)",
+        "\\(30\\,\\text{cm}.\\)"
+      ],
+      "answer": 0,
+      "explain": "Từ đồ thị \\(u - x\\), độ dịch chuyển cực đại của phần tử dây là \\(A = 5\\,\\text{cm}\\)."
+    },
+    {
+      "id": "p1_q6",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Ví dụ nào sau đây chứng tỏ sóng cơ truyền năng lượng từ nơi này đến nơi khác?",
+      "options": [
+        "Sóng cơ không lan truyền được trong khoảng chân không.",
+        "Khi truyền từ không khí vào nước, tần số sóng âm không thay đổi.",
+        "Các điểm trên mặt nước cách nhau một bước sóng thì dao động cùng pha.",
+        "Sóng nước từ chỗ ném hòn sỏi lan tới làm chiếc lá khô ở xa dao động nhấp nhô."
+      ],
+      "answer": 3,
+      "explain": "Chiếc lá khô ở xa nhận được năng lượng do sóng nước truyền tới từ chỗ ném sỏi nên dao động nhấp nhô."
+    },
+    {
+      "id": "p1_q7",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Sóng dọc là sóng cơ trong đó các phần tử của môi trường dao động theo phương",
+      "options": [
+        "vuông góc với phương truyền sóng.",
+        "trùng với phương truyền sóng.",
+        "luôn thẳng đứng hướng xuống.",
+        "xiên góc \\(60^\\circ\\) với phương truyền sóng."
+      ],
+      "answer": 1,
+      "explain": "Sóng dọc là sóng trong đó các phần tử môi trường dao động theo phương trùng với phương truyền sóng."
+    },
+    {
+      "id": "p1_q8",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Gọi \\(v_1,\\; v_2,\\; v_3\\) lần lượt là tốc độ truyền trong chân không của sóng vô tuyến, ánh sáng nhìn thấy và tia X. Hệ thức đúng là",
+      "options": [
+        "\\(v_1 < v_2 < v_3.\\)",
+        "\\(v_1 > v_2 > v_3.\\)",
+        "\\(v_1 = v_2 = v_3.\\)",
+        "\\(v_2 > v_1 = v_3.\\)"
+      ],
+      "answer": 2,
+      "explain": "Tất cả các sóng điện từ truyền trong chân không đều có cùng tốc độ \\(c \\approx 3 \\cdot 10^8\\,\\text{m/s}\\), do đó \\(v_1 = v_2 = v_3\\)."
+    },
+    {
+      "id": "p1_q9",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Trong thang sóng điện từ, bức xạ có bước sóng nhỏ hơn \\(10^{-11}\\,\\text{m}\\) (ngắn nhất trong thang sóng điện từ) là",
+      "options": [
+        "tia hồng ngoại.",
+        "tia tử ngoại.",
+        "sóng vô tuyến.",
+        "tia gamma."
+      ],
+      "answer": 3,
+      "explain": "Trong thang sóng điện từ, tia gamma có bước sóng ngắn nhất (nhỏ hơn \\(10^{-11}\\,\\text{m}\\))."
+    },
+    {
+      "id": "p1_q10",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Điều kiện cần thiết để hai chùm sáng khi gặp nhau tạo ra được hệ vân giao thoa ánh sáng ổn định trên màn là hai chùm sáng đó phải là",
+      "options": [
+        "hai chùm sáng kết hợp (cùng tần số và có hiệu số pha không đổi theo thời gian).",
+        "hai chùm sáng phát ra từ hai bóng đèn dây tóc độc lập có cùng công suất.",
+        "hai chùm sáng đơn sắc có màu sắc hoàn toàn khác nhau.",
+        "hai chùm sáng trắng truyền ngược chiều nhau trong chân không."
+      ],
+      "answer": 0,
+      "explain": "Để tạo ra hệ vân giao thoa ổn định, hai chùm sáng phải là hai chùm sáng kết hợp (cùng tần số và có độ lệch pha không đổi theo thời gian)."
+    },
+    {
+      "id": "p1_q11",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Trong hiện tượng sóng dừng trên dây đàn hồi, những điểm trên dây luôn dao động với biên độ cực đại được gọi là",
+      "options": [
+        "nút sóng.",
+        "bụng sóng.",
+        "hõm sóng.",
+        "tâm sóng."
+      ],
+      "answer": 1,
+      "explain": "Trong sóng dừng, những điểm luôn dao động với biên độ cực đại gọi là bụng sóng, những điểm luôn đứng yên gọi là nút sóng."
+    },
+    {
+      "id": "p1_q12",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Trên một sợi dây đàn hồi đang có sóng dừng ổn định với bước sóng \\(\\lambda\\), khoảng cách ngắn nhất từ một nút sóng đến một bụng sóng kế tiếp bằng",
+      "options": [
+        "\\(\\lambda.\\)",
+        "\\(\\dfrac{\\lambda}{2}.\\)",
+        "\\(\\dfrac{\\lambda}{4}.\\)",
+        "\\(\\dfrac{\\lambda}{8}.\\)"
+      ],
+      "answer": 2,
+      "explain": "Trong sóng dừng, khoảng cách giữa một nút sóng và một bụng sóng kế tiếp bằng \\(\\dfrac{\\lambda}{4}\\)."
+    },
+    {
+      "id": "p1_q13",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Một chất điểm dao động điều hòa thực hiện được \\(20\\) dao động toàn phần trong \\(10\\,\\text{s}\\) trên quỹ đạo thẳng dài \\(12\\,\\text{cm}\\). Biên độ và tần số dao động của chất điểm lần lượt là",
+      "options": [
+        "\\(12\\,\\text{cm}\\) và \\(2\\,\\text{Hz}.\\)",
+        "\\(6\\,\\text{cm}\\) và \\(2\\,\\text{Hz}.\\)",
+        "\\(6\\,\\text{cm}\\) và \\(0{,}5\\,\\text{Hz}.\\)",
+        "\\(12\\,\\text{cm}\\) và \\(0{,}5\\,\\text{Hz}.\\)"
+      ],
+      "answer": 1,
+      "explain": "Biên độ \\(A = \\dfrac{L}{2} = \\dfrac{12}{2} = 6\\,\\text{cm}\\). Tần số \\(f = \\dfrac{N}{t} = \\dfrac{20}{10} = 2\\,\\text{Hz}\\)."
+    },
+    {
+      "id": "p1_q14",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Trong trường hợp nào dưới đây hiện tượng cộng hưởng được ứng dụng <b>có lợi</b> trong đời sống?",
+      "options": [
+        "Thiết kế hộp đàn guitar, đàn violin để khuếch đại âm thanh do dây đàn phát ra.",
+        "Tàu thủy bị sóng biển đánh lắc lư mạnh trùng với chu kì lắc riêng của tàu.",
+        "Tòa nhà cao tầng rung chuyển mạnh khi tần số sóng địa chấn trùng tần số riêng của tòa nhà.",
+        "Trục quay máy giặt rung lắc dữ dội ở một tốc độ quay xác định làm hỏng ổ trục."
+      ],
+      "answer": 0,
+      "explain": "Hộp cộng hưởng của đàn guitar, đàn violin khuếch đại âm thanh phát ra là ứng dụng có lợi của hiện tượng cộng hưởng; các trường hợp B, C, D là cộng hưởng có hại."
+    },
+    {
+      "id": "p1_q15",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Khi một sóng âm có tần số không đổi \\(f\\) truyền từ không khí vào nước làm tốc độ truyền sóng \\(v\\) tăng gấp \\(4\\) lần thì theo biểu thức \\(v = \\lambda f\\), bước sóng \\(\\lambda\\) của sóng âm đó sẽ",
+      "options": [
+        "giảm đi \\(4\\) lần.",
+        "không thay đổi.",
+        "tăng gấp \\(2\\) lần.",
+        "tăng gấp \\(4\\) lần."
+      ],
+      "answer": 3,
+      "explain": "Từ \\(\\lambda = \\dfrac{v}{f}\\), khi \\(f\\) không đổi và \\(v\\) tăng gấp 4 lần thì bước sóng \\(\\lambda\\) cũng tăng gấp 4 lần."
+    },
+    {
+      "id": "p1_q16",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Trường hợp nào sau đây là sóng ngang?",
+      "options": [
+        "Sóng âm phát ra từ cái loa truyền trong không khí.",
+        "Sóng siêu âm truyền từ tàu thăm dò xuyên qua lòng nước biển xuống đáy biển.",
+        "Sóng gợn lăn tăn truyền trên mặt hồ nước yên lặng.",
+        "Sóng nén – dãn truyền dọc theo trục của một lò xo dài."
+      ],
+      "answer": 2,
+      "explain": "Sóng truyền trên mặt nước là sóng ngang; các trường hợp A, B, D đều là sóng dọc."
+    },
+    {
+      "id": "p2_q1",
+      "section": "part2",
+      "type": "tf",
+      "points": 1,
+      "prompt": "Một con lắc lò xo gồm vật nhỏ khối lượng \\(m = 100\\,\\text{g}\\) dao động điều hòa theo phương ngang với phương trình \\(x = 8\\cos\\left(10t - \\dfrac{\\pi}{2}\\right)\\,(\\text{cm})\\) (\\(t\\) tính bằng \\(\\text{s}\\)). Xét tính Đúng/Sai của các mệnh đề sau:",
+      "statements": [
+        {
+          "text": "Biểu thức vận tốc tức thời của vật dao động điều hòa có dạng tổng quát là \\(v = -\\omega A\\sin(\\omega t + \\varphi).\\)",
+          "answer": true
+        },
+        {
+          "text": "Cơ năng của con lắc lò xo dao động điều hòa được xác định bởi biểu thức \\(W = \\dfrac{1}{2}m\\omega^2 A^2.\\)",
+          "answer": true
+        },
+        {
+          "text": "Tần số góc của dao động là \\(10\\,\\text{rad/s}\\) và pha ban đầu là \\(\\dfrac{\\pi}{2}\\,\\text{rad}.\\)",
+          "answer": false
+        },
+        {
+          "text": "Khi vật ở vị trí có gia tốc \\(a = -6\\,\\text{m/s}^2\\) thì li độ của vật là \\(x = 6\\,\\text{cm}\\) và tốc độ của vật bằng \\(20\\sqrt{7}\\,\\text{cm/s}.\\)",
+          "answer": true
+        }
+      ],
+      "explain": "<b>a) Đúng:</b> Đạo hàm li độ \\(x = A\\cos(\\omega t + \\varphi)\\) theo thời gian được \\(v = -\\omega A\\sin(\\omega t + \\varphi)\\).<br><b>b) Đúng:</b> Cơ năng \\(W = \\dfrac{1}{2}kA^2 = \\dfrac{1}{2}m\\omega^2 A^2\\).<br><b>c) Sai:</b> Tần số góc \\(\\omega = 10\\,\\text{rad/s}\\) nhưng pha ban đầu là \\(\\varphi = -\\dfrac{\\pi}{2}\\,\\text{rad}\\).<br><b>d) Đúng:</b> Từ \\(a = -\\omega^2 x \\Rightarrow x = -\\dfrac{a}{\\omega^2} = -\\dfrac{-6}{10^2} = 0{,}06\\,\\text{m} = 6\\,\\text{cm}\\); tốc độ \\(|v| = \\omega\\sqrt{A^2 - x^2} = 10\\sqrt{8^2 - 6^2} = 20\\sqrt{7}\\,\\text{cm/s}\\)."
+    },
+    {
+      "id": "p2_q2",
+      "section": "part2",
+      "type": "tf",
+      "points": 1,
+      "prompt": "Một sóng cơ hình sin có chu kì \\(T = 0{,}05\\,\\text{s}\\) truyền dọc theo một sợi dây đàn hồi dài. Hình bên là đồ thị độ dịch chuyển – khoảng cách của một đoạn dây tại một thời điểm. Xét tính Đúng/Sai của các mệnh đề sau:",
+      "diagramSvg": "<svg viewBox=\"0 0 360 220\" class=\"w-full max-w-[380px] h-auto mx-auto bg-white rounded-lg border border-slate-200 p-1\" role=\"img\" aria-label=\"Đồ thị u-x Đề 02 Phần II Câu 2\">\n  <defs>\n    <marker id=\"arr_de2_p2q2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0f172a\"/>\n    </marker>\n    <marker id=\"arrRed_de2_p2q2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#dc2626\"/>\n    </marker>\n  </defs>\n  <line x1=\"46.0\" y1=\"158.0\" x2=\"302.0\" y2=\"158.0\" stroke=\"#cbd5e1\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/>\n  <line x1=\"46.0\" y1=\"131.0\" x2=\"302.0\" y2=\"131.0\" stroke=\"#e2e8f0\" stroke-dasharray=\"2 3\" stroke-width=\"1\"/>\n  <line x1=\"46.0\" y1=\"77.0\" x2=\"302.0\" y2=\"77.0\" stroke=\"#e2e8f0\" stroke-dasharray=\"2 3\" stroke-width=\"1\"/>\n  <line x1=\"46.0\" y1=\"50.0\" x2=\"302.0\" y2=\"50.0\" stroke=\"#cbd5e1\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/>\n  <line x1=\"78.0\" y1=\"42.0\" x2=\"78.0\" y2=\"166.0\" stroke=\"#e2e8f0\" stroke-width=\"0.9\"/>\n  <line x1=\"110.0\" y1=\"42.0\" x2=\"110.0\" y2=\"166.0\" stroke=\"#cbd5e1\" stroke-width=\"0.9\"/>\n  <line x1=\"142.0\" y1=\"42.0\" x2=\"142.0\" y2=\"166.0\" stroke=\"#e2e8f0\" stroke-width=\"0.9\"/>\n  <line x1=\"174.0\" y1=\"42.0\" x2=\"174.0\" y2=\"166.0\" stroke=\"#cbd5e1\" stroke-width=\"0.9\"/>\n  <line x1=\"206.0\" y1=\"42.0\" x2=\"206.0\" y2=\"166.0\" stroke=\"#e2e8f0\" stroke-width=\"0.9\"/>\n  <line x1=\"238.0\" y1=\"42.0\" x2=\"238.0\" y2=\"166.0\" stroke=\"#cbd5e1\" stroke-width=\"0.9\"/>\n  <line x1=\"270.0\" y1=\"42.0\" x2=\"270.0\" y2=\"166.0\" stroke=\"#e2e8f0\" stroke-width=\"0.9\"/>\n  <line x1=\"302.0\" y1=\"42.0\" x2=\"302.0\" y2=\"166.0\" stroke=\"#cbd5e1\" stroke-width=\"0.9\"/>\n  <line x1=\"36\" y1=\"104.0\" x2=\"334\" y2=\"104.0\" stroke=\"#0f172a\" stroke-width=\"1.4\" marker-end=\"url(#arr_de2_p2q2)\"/>\n  <line x1=\"46.0\" y1=\"184\" x2=\"46.0\" y2=\"20\" stroke=\"#0f172a\" stroke-width=\"1.4\" marker-end=\"url(#arr_de2_p2q2)\"/>\n  <text x=\"336\" y=\"96.0\" text-anchor=\"end\" font-size=\"11\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">x(cm)</text>\n  <text x=\"52.0\" y=\"22\" text-anchor=\"start\" font-size=\"11\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">u(cm)</text>\n  <text x=\"38\" y=\"108.0\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#334155\">0</text>\n  <line x1=\"43\" y1=\"50.0\" x2=\"49\" y2=\"50.0\" stroke=\"#0f172a\" stroke-width=\"1.1\"/>\n  <text x=\"38\" y=\"54.0\" text-anchor=\"end\" font-size=\"11\" font-weight=\"600\" fill=\"#0f172a\">2</text>\n  <line x1=\"43\" y1=\"158.0\" x2=\"49\" y2=\"158.0\" stroke=\"#0f172a\" stroke-width=\"1.1\"/>\n  <text x=\"38\" y=\"162.0\" text-anchor=\"end\" font-size=\"11\" font-weight=\"600\" fill=\"#0f172a\">-2</text>\n  <line x1=\"110.0\" y1=\"101.0\" x2=\"110.0\" y2=\"107.0\" stroke=\"#334155\" stroke-width=\"1.1\"/><text x=\"110.0\" y=\"121.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#1e293b\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">25</text><line x1=\"174.0\" y1=\"101.0\" x2=\"174.0\" y2=\"107.0\" stroke=\"#334155\" stroke-width=\"1.1\"/><text x=\"174.0\" y=\"121.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#1e293b\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">50</text><line x1=\"238.0\" y1=\"101.0\" x2=\"238.0\" y2=\"107.0\" stroke=\"#334155\" stroke-width=\"1.1\"/><text x=\"238.0\" y=\"121.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#1e293b\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">75</text><line x1=\"302.0\" y1=\"101.0\" x2=\"302.0\" y2=\"107.0\" stroke=\"#334155\" stroke-width=\"1.1\"/><text x=\"302.0\" y=\"121.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#1e293b\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\">100</text>\n  <path d=\"M46.00,104.00 L47.28,100.61 L48.56,97.23 L49.84,93.88 L51.12,90.57 L52.40,87.31 L53.68,84.12 L54.96,81.01 L56.24,77.99 L57.52,75.07 L58.80,72.26 L60.08,69.58 L61.36,67.03 L62.64,64.64 L63.92,62.39 L65.20,60.31 L66.48,58.41 L67.76,56.68 L69.04,55.14 L70.32,53.79 L71.60,52.64 L72.88,51.70 L74.16,50.96 L75.44,50.43 L76.72,50.11 L78.00,50.00 L79.28,50.11 L80.56,50.43 L81.84,50.96 L83.12,51.70 L84.40,52.64 L85.68,53.79 L86.96,55.14 L88.24,56.68 L89.52,58.41 L90.80,60.31 L92.08,62.39 L93.36,64.64 L94.64,67.03 L95.92,69.58 L97.20,72.26 L98.48,75.07 L99.76,77.99 L101.04,81.01 L102.32,84.12 L103.60,87.31 L104.88,90.57 L106.16,93.88 L107.44,97.23 L108.72,100.61 L110.00,104.00 L111.28,107.39 L112.56,110.77 L113.84,114.12 L115.12,117.43 L116.40,120.69 L117.68,123.88 L118.96,126.99 L120.24,130.01 L121.52,132.93 L122.80,135.74 L124.08,138.42 L125.36,140.97 L126.64,143.36 L127.92,145.61 L129.20,147.69 L130.48,149.59 L131.76,151.32 L133.04,152.86 L134.32,154.21 L135.60,155.36 L136.88,156.30 L138.16,157.04 L139.44,157.57 L140.72,157.89 L142.00,158.00 L143.28,157.89 L144.56,157.57 L145.84,157.04 L147.12,156.30 L148.40,155.36 L149.68,154.21 L150.96,152.86 L152.24,151.32 L153.52,149.59 L154.80,147.69 L156.08,145.61 L157.36,143.36 L158.64,140.97 L159.92,138.42 L161.20,135.74 L162.48,132.93 L163.76,130.01 L165.04,126.99 L166.32,123.88 L167.60,120.69 L168.88,117.43 L170.16,114.12 L171.44,110.77 L172.72,107.39 L174.00,104.00 L175.28,100.61 L176.56,97.23 L177.84,93.88 L179.12,90.57 L180.40,87.31 L181.68,84.12 L182.96,81.01 L184.24,77.99 L185.52,75.07 L186.80,72.26 L188.08,69.58 L189.36,67.03 L190.64,64.64 L191.92,62.39 L193.20,60.31 L194.48,58.41 L195.76,56.68 L197.04,55.14 L198.32,53.79 L199.60,52.64 L200.88,51.70 L202.16,50.96 L203.44,50.43 L204.72,50.11 L206.00,50.00 L207.28,50.11 L208.56,50.43 L209.84,50.96 L211.12,51.70 L212.40,52.64 L213.68,53.79 L214.96,55.14 L216.24,56.68 L217.52,58.41 L218.80,60.31 L220.08,62.39 L221.36,64.64 L222.64,67.03 L223.92,69.58 L225.20,72.26 L226.48,75.07 L227.76,77.99 L229.04,81.01 L230.32,84.12 L231.60,87.31 L232.88,90.57 L234.16,93.88 L235.44,97.23 L236.72,100.61 L238.00,104.00 L239.28,107.39 L240.56,110.77 L241.84,114.12 L243.12,117.43 L244.40,120.69 L245.68,123.88 L246.96,126.99 L248.24,130.01 L249.52,132.93 L250.80,135.74 L252.08,138.42 L253.36,140.97 L254.64,143.36 L255.92,145.61 L257.20,147.69 L258.48,149.59 L259.76,151.32 L261.04,152.86 L262.32,154.21 L263.60,155.36 L264.88,156.30 L266.16,157.04 L267.44,157.57 L268.72,157.89 L270.00,158.00 L271.28,157.89 L272.56,157.57 L273.84,157.04 L275.12,156.30 L276.40,155.36 L277.68,154.21 L278.96,152.86 L280.24,151.32 L281.52,149.59 L282.80,147.69 L284.08,145.61 L285.36,143.36 L286.64,140.97 L287.92,138.42 L289.20,135.74 L290.48,132.93 L291.76,130.01 L293.04,126.99 L294.32,123.88 L295.60,120.69 L296.88,117.43 L298.16,114.12 L299.44,110.77 L300.72,107.39 L302.00,104.00\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  <line x1=\"120\" y1=\"194\" x2=\"255\" y2=\"194\" stroke=\"#dc2626\" stroke-width=\"1.5\" marker-end=\"url(#arrRed_de2_p2q2)\"/>\n  <text x=\"188\" y=\"210\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#dc2626\">phương truyền sóng</text>\n</svg>",
+      "statements": [
+        {
+          "text": "Từ đồ thị, biên độ sóng là \\(4\\,\\text{cm}\\) và bước sóng là \\(50\\,\\text{cm}.\\)",
+          "answer": false
+        },
+        {
+          "text": "Sóng biển làm quay tuabin máy phát điện sóng biển là ví dụ thực tế chứng tỏ sóng truyền năng lượng.",
+          "answer": true
+        },
+        {
+          "text": "Từ mối liên hệ \\(v = \\lambda f\\), tốc độ truyền sóng trên sợi dây này bằng \\(10\\,\\text{m/s}.\\)",
+          "answer": true
+        },
+        {
+          "text": "Khoảng thời gian để sóng truyền đi được quãng đường \\(15\\,\\text{m}\\) dọc theo sợi dây là \\(3\\,\\text{s}.\\)",
+          "answer": false
+        }
+      ],
+      "explain": "<b>a) Sai:</b> Từ đồ thị, biên độ sóng là \\(A = 2\\,\\text{cm}\\) (không phải \\(4\\,\\text{cm}\\)) và bước sóng \\(\\lambda = 50\\,\\text{cm}\\).<br><b>b) Đúng:</b> Sóng biển truyền năng lượng làm quay tuabin phát điện.<br><b>c) Đúng:</b> Tần số \\(f = \\dfrac{1}{T} = \\dfrac{1}{0{,}05} = 20\\,\\text{Hz}\\); tốc độ truyền sóng \\(v = \\lambda f = 0{,}5 \\cdot 20 = 10\\,\\text{m/s}\\).<br><b>d) Sai:</b> Thời gian để sóng truyền đi quãng đường \\(15\\,\\text{m}\\) là \\(t = \\dfrac{s}{v} = \\dfrac{15}{10} = 1{,}5\\,\\text{s}\\)."
+    },
+    {
+      "id": "p3_q1",
+      "section": "part3",
+      "type": "fill",
+      "points": 0.25,
+      "prompt": "Một chất điểm dao động điều hòa theo phương trình \\(x = 12\\cos\\left(4\\pi t - \\dfrac{\\pi}{6}\\right)\\,(\\text{cm})\\) (\\(t\\) tính bằng \\(\\text{s}\\)). Trong khoảng thời gian \\(2{,}5\\,\\text{s}\\), chất điểm thực hiện được bao nhiêu dao động toàn phần?",
+      "placeholder": "Nhập đáp số...",
+      "answer": [
+        "5"
+      ],
+      "numericTolerance": 0.01,
+      "explain": "Tần số dao động \\(f = \\dfrac{\\omega}{2\\pi} = \\dfrac{4\\pi}{2\\pi} = 2\\,\\text{Hz}\\). Số dao động toàn phần thực hiện được trong \\(2{,}5\\,\\text{s}\\) là \\(N = f \\cdot t = 2 \\cdot 2{,}5 = 5\\). <b>Đáp số: 5.</b>"
+    },
+    {
+      "id": "p3_q2",
+      "section": "part3",
+      "type": "fill",
+      "points": 0.25,
+      "prompt": "Đồ thị hình bên biểu diễn sự biến thiên động năng \\(W_d\\) theo thời gian \\(t\\) của một con lắc lò xo dao động điều hòa (bỏ qua ma sát). Tại thời điểm \\(t = 0{,}1\\,\\text{s}\\), thế năng của con lắc bằng bao nhiêu \\(\\text{mJ}\\)?",
+      "diagramSvg": "<svg viewBox=\"0 0 350 205\" class=\"w-full max-w-[360px] h-auto mx-auto bg-white rounded-lg border border-slate-200 p-1\" role=\"img\" aria-label=\"Đồ thị động năng Wd theo thời gian t\">\n  <defs>\n    <marker id=\"arr_de2_p3q2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0f172a\"/>\n    </marker>\n  </defs>\n  <line x1=\"50.0\" y1=\"38.0\" x2=\"284.7\" y2=\"38.0\" stroke=\"#cbd5e1\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/>\n  <line x1=\"194.4\" y1=\"172.0\" x2=\"194.4\" y2=\"38.0\" stroke=\"#cbd5e1\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/>\n  <line x1=\"40\" y1=\"172.0\" x2=\"328\" y2=\"172.0\" stroke=\"#0f172a\" stroke-width=\"1.4\" marker-end=\"url(#arr_de2_p3q2)\"/>\n  <line x1=\"50.0\" y1=\"184\" x2=\"50.0\" y2=\"20\" stroke=\"#0f172a\" stroke-width=\"1.4\" marker-end=\"url(#arr_de2_p3q2)\"/>\n  <text x=\"330\" y=\"188.0\" text-anchor=\"end\" font-size=\"11.5\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">t (s)</text>\n  <text x=\"56.0\" y=\"22\" text-anchor=\"start\" font-size=\"11.5\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">W<tspan dy=\"3\" font-size=\"9\">d</tspan><tspan dy=\"-3\"> (mJ)</tspan></text>\n  <text x=\"42\" y=\"176.0\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#334155\">0</text>\n  <line x1=\"47\" y1=\"38.0\" x2=\"53\" y2=\"38.0\" stroke=\"#0f172a\" stroke-width=\"1.1\"/>\n  <text x=\"42\" y=\"42.0\" text-anchor=\"end\" font-size=\"11\" font-weight=\"600\" fill=\"#0f172a\">50</text>\n  <line x1=\"122.2\" y1=\"169.0\" x2=\"122.2\" y2=\"175.0\" stroke=\"#0f172a\" stroke-width=\"1.1\"/><text x=\"122.2\" y=\"188.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#1e293b\">0,2</text><line x1=\"194.4\" y1=\"169.0\" x2=\"194.4\" y2=\"175.0\" stroke=\"#0f172a\" stroke-width=\"1.1\"/><text x=\"194.4\" y=\"188.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#1e293b\">0,4</text><line x1=\"266.7\" y1=\"169.0\" x2=\"266.7\" y2=\"175.0\" stroke=\"#0f172a\" stroke-width=\"1.1\"/><text x=\"266.7\" y=\"188.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#1e293b\">0,6</text>\n  <path d=\"M50.00,38.00 L51.36,38.12 L52.73,38.47 L54.09,39.06 L55.46,39.88 L56.82,40.93 L58.19,42.20 L59.55,43.70 L60.91,45.41 L62.28,47.33 L63.64,49.45 L65.01,51.77 L66.37,54.28 L67.73,56.97 L69.10,59.82 L70.46,62.84 L71.83,66.00 L73.19,69.30 L74.56,72.72 L75.92,76.26 L77.28,79.90 L78.65,83.63 L80.01,87.43 L81.38,91.30 L82.74,95.21 L84.10,99.16 L85.47,103.13 L86.83,107.10 L88.20,111.07 L89.56,115.02 L90.93,118.93 L92.29,122.79 L93.65,126.59 L95.02,130.32 L96.38,133.95 L97.75,137.48 L99.11,140.90 L100.48,144.19 L101.84,147.35 L103.20,150.35 L104.57,153.20 L105.93,155.87 L107.30,158.37 L108.66,160.68 L110.02,162.79 L111.39,164.70 L112.75,166.40 L114.12,167.88 L115.48,169.14 L116.85,170.18 L118.21,170.98 L119.57,171.56 L120.94,171.90 L122.30,172.00 L123.67,171.87 L125.03,171.50 L126.40,170.90 L127.76,170.07 L129.12,169.00 L130.49,167.72 L131.85,166.21 L133.22,164.48 L134.58,162.55 L135.94,160.41 L137.31,158.08 L138.67,155.57 L140.04,152.87 L141.40,150.01 L142.77,146.98 L144.13,143.81 L145.49,140.50 L146.86,137.07 L148.22,133.53 L149.59,129.88 L150.95,126.15 L152.31,122.34 L153.68,118.47 L155.04,114.56 L156.41,110.61 L157.77,106.64 L159.14,102.66 L160.50,98.69 L161.86,94.75 L163.23,90.84 L164.59,86.98 L165.96,83.19 L167.32,79.47 L168.69,75.84 L170.05,72.31 L171.41,68.90 L172.78,65.62 L174.14,62.47 L175.51,59.48 L176.87,56.64 L178.23,53.98 L179.60,51.49 L180.96,49.19 L182.33,47.09 L183.69,45.20 L185.06,43.51 L186.42,42.04 L187.78,40.79 L189.15,39.77 L190.51,38.98 L191.88,38.42 L193.24,38.09 L194.60,38.00 L195.97,38.15 L197.33,38.53 L198.70,39.14 L200.06,39.99 L201.43,41.07 L202.79,42.37 L204.15,43.89 L205.52,45.62 L206.88,47.57 L208.25,49.72 L209.61,52.06 L210.98,54.59 L212.34,57.29 L213.70,60.17 L215.07,63.20 L216.43,66.38 L217.80,69.69 L219.16,73.13 L220.52,76.68 L221.89,80.34 L223.25,84.07 L224.62,87.89 L225.98,91.76 L227.35,95.68 L228.71,99.63 L230.07,103.60 L231.44,107.57 L232.80,111.54 L234.17,115.48 L235.53,119.39 L236.90,123.24 L238.26,127.03 L239.62,130.75 L240.99,134.37 L242.35,137.89 L243.72,141.29 L245.08,144.57 L246.44,147.71 L247.81,150.69 L249.17,153.52 L250.54,156.17 L251.90,158.65 L253.27,160.93 L254.63,163.02 L255.99,164.91 L257.36,166.58 L258.72,168.04 L260.09,169.27 L261.45,170.28 L262.81,171.06 L264.18,171.61 L265.54,171.92 L266.91,172.00 L268.27,171.84 L269.64,171.44 L271.00,170.81 L272.36,169.95 L273.73,168.86 L275.09,167.55 L276.46,166.02 L277.82,164.27 L279.19,162.31 L280.55,160.15 L281.91,157.80 L283.28,155.26 L284.64,152.54 L286.01,149.66 L287.37,146.62 L288.73,143.43 L290.10,140.11 L291.46,136.66 L292.83,133.10 L294.19,129.45 L295.56,125.70\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n</svg>",
+      "placeholder": "Nhập đáp số (mJ)...",
+      "answer": [
+        "25"
+      ],
+      "numericTolerance": 0.01,
+      "explain": "Từ đồ thị, cơ năng \\(W = W_{d\\max} = 50\\,\\text{mJ}\\) và chu kì biến thiên của động năng là \\(T' = 0{,}4\\,\\text{s}\\). Biểu thức động năng \\(W_d(t) = 25\\left(1 + \\cos\\dfrac{2\\pi t}{0{,}4}\\right)\\,\\text{mJ}\\). Tại \\(t = 0{,}1\\,\\text{s}\\): \\(W_d = 25\\,\\text{mJ} \\Rightarrow W_t = W - W_d = 50 - 25 = 25\\,\\text{mJ}\\). <b>Đáp số: 25.</b>"
+    },
+    {
+      "id": "p3_q3",
+      "section": "part3",
+      "type": "fill",
+      "points": 0.25,
+      "prompt": "Trong thí nghiệm Young về giao thoa ánh sáng đơn sắc, hai khe hẹp cách nhau \\(a = 1{,}2\\,\\text{mm}\\), màn quan sát đặt cách mặt phẳng chứa hai khe đoạn \\(D = 2{,}4\\,\\text{m}\\). Khoảng cách từ vân sáng trung tâm đến vân tối thứ \\(3\\) đo được là \\(3{,}0\\,\\text{mm}\\). Bước sóng của ánh sáng dùng trong thí nghiệm bằng bao nhiêu \\(\\mu\\text{m}\\)?",
+      "placeholder": "Ví dụ: 0,6",
+      "answer": [
+        "0,6",
+        "0.6"
+      ],
+      "numericTolerance": 0.01,
+      "explain": "Vân tối thứ 3 cách vân sáng trung tâm một đoạn \\(x_{t3} = 2{,}5i = 3{,}0\\,\\text{mm} \\Rightarrow i = 1{,}2\\,\\text{mm}\\). Bước sóng ánh sáng: \\(\\lambda = \\dfrac{ai}{D} = \\dfrac{1{,}2 \\cdot 1{,}2}{2{,}4} = 0{,}6\\,\\mu\\text{m}\\). <b>Đáp số: 0,6.</b>"
+    },
+    {
+      "id": "p3_q4",
+      "section": "part3",
+      "type": "fill",
+      "points": 0.25,
+      "prompt": "Trên một sợi dây đàn hồi dài \\(L = 1{,}2\\,\\text{m}\\) có hai đầu \\(A,\\; B\\) cố định đang có sóng dừng ổn định với \\(4\\) bó sóng. Tính từ đầu \\(A\\), nút sóng thứ tư (kể cả nút đầu tiên tại \\(A\\)) cách đầu \\(A\\) một đoạn bằng bao nhiêu \\(\\text{cm}\\)?",
+      "placeholder": "Nhập đáp số (cm)...",
+      "answer": [
+        "90"
+      ],
+      "numericTolerance": 0.01,
+      "explain": "Dây dài \\(L = 120\\,\\text{cm}\\) có 4 bó sóng nên mỗi bó dài \\(\\dfrac{\\lambda}{2} = \\dfrac{120}{4} = 30\\,\\text{cm}\\). Nút sóng thứ tư (kể cả nút tại \\(A\\)) cách đầu \\(A\\) một đoạn \\(x = 3 \\cdot \\dfrac{\\lambda}{2} = 3 \\cdot 30 = 90\\,\\text{cm}\\). <b>Đáp số: 90.</b>"
+    },
+    {
+      "id": "p4_q1",
+      "section": "part4",
+      "type": "essay",
+      "points": 1,
+      "prompt": "Vận dụng kiến thức về sóng dọc và sóng ngang để giải thích các hiện tượng sau:<br><b>a)</b> Vì sao sóng siêu âm từ tàu cá có thể truyền xuyên qua lòng khối nước biển xuống tận đáy biển, trong khi sóng ngang lại không truyền được trong lòng khối nước biển? Nêu sự khác nhau về phương dao động của hai loại sóng này.<br><b>b)</b> Khi xảy ra động đất, tâm chấn phát ra sóng địa chấn P (làm các lớp đá nén – dãn dọc theo phương truyền) và sóng địa chấn S (làm các lớp đá dao động vuông góc với phương truyền). Hãy phân loại sóng P, sóng S thuộc sóng dọc hay sóng ngang; nếu gặp lớp lõi ngoài của Trái Đất ở thể lỏng thì sóng nào không truyền qua được?",
+      "placeholder": "Trình bày lần lượt ý a và ý b...",
+      "explain": "<b>a) Giải thích sự truyền sóng trong lòng nước biển (0,50 điểm):</b><br>• <b>Phương dao động:</b> Sóng siêu âm là sóng dọc có phần tử môi trường dao động <b>trùng phương truyền sóng</b>; sóng ngang có phần tử dao động <b>vuông góc phương truyền sóng</b>.<br>• <b>Môi trường truyền:</b> Sóng dọc truyền được trong cả rắn, lỏng, khí (do chất lỏng có lực đàn hồi khi bị nén – dãn thể tích) nên siêu âm truyền xuyên qua lòng nước biển; còn trong lòng chất lỏng không có lực đàn hồi chống biến dạng trượt nên sóng ngang chỉ truyền được trên bề mặt nước chứ không truyền qua lòng nước biển.<br><b>b) Phân loại sóng địa chấn P và S (0,50 điểm):</b><br>• <b>Phân loại:</b> Sóng P có phương dao động nén – dãn trùng phương truyền nên là <b>sóng dọc</b>; sóng S có phương dao động vuông góc phương truyền nên là <b>sóng ngang</b>.<br>• <b>Khi gặp lõi ngoài ở thể lỏng:</b> <b>Sóng S (sóng ngang)</b> không truyền qua được lòng chất lỏng; chỉ có sóng P (sóng dọc) truyền qua được."
+    },
+    {
+      "id": "p4_q2",
+      "section": "part4",
+      "type": "essay",
+      "points": 1,
+      "prompt": "Trong thí nghiệm Young về giao thoa ánh sáng đơn sắc, khoảng cách giữa hai khe hẹp là \\(a = 0{,}8\\,\\text{mm}\\) và khoảng cách từ hai khe đến màn quan sát là \\(D = 1{,}6\\,\\text{m}\\). Trên màn, người ta đo được khoảng cách giữa \\(9\\) vân sáng liên tiếp bằng \\(9{,}6\\,\\text{mm}\\).<br><b>a)</b> Tính khoảng vân giao thoa \\(i\\) và bước sóng \\(\\lambda\\) của ánh sáng đơn sắc dùng trong thí nghiệm.<br><b>b)</b> Tại điểm \\(P\\) trên màn cách vân sáng trung tâm một đoạn \\(x_P = 5{,}4\\,\\text{mm}\\) là vân sáng hay vân tối, bậc (thứ) bao nhiêu? Tính tổng số vân sáng trên vùng giao thoa đối xứng qua vân trung tâm có bề rộng \\(L = 15\\,\\text{mm}\\).",
+      "placeholder": "Trình bày lần lượt ý a và ý b...",
+      "explain": "<b>a) Tính khoảng vân \\(i\\) và bước sóng \\(\\lambda\\) (0,50 điểm):</b><br>• <b>Bước 1:</b> Khoảng cách giữa 9 vân sáng liên tiếp bằng \\(8i\\): \\(8i = 9{,}6 \\Rightarrow i = 1{,}2\\,\\text{mm}\\).<br>• <b>Bước 2:</b> Từ \\(i = \\dfrac{\\lambda D}{a}\\), suy ra bước sóng: \\(\\lambda = \\dfrac{ai}{D} = \\dfrac{0{,}8 \\cdot 1{,}2}{1{,}6} = 0{,}60\\,\\mu\\text{m}\\).<br><b>b) Xác định tính chất vân tại \\(P\\) và số vân sáng trên vùng \\(L = 15\\,\\text{mm}\\) (0,50 điểm):</b><br>• <b>Tại điểm \\(P\\):</b> Xét tỉ số \\(\\dfrac{x_P}{i} = \\dfrac{5{,}4}{1{,}2} = 4{,}5 = 4 + 0{,}5\\). Vậy tại \\(P\\) là <b>vân tối thứ 5</b> kể từ vân sáng trung tâm.<br>• <b>Số vân sáng trên vùng đối xứng \\(L = 15\\,\\text{mm}\\):</b> \\(-7{,}5 \\le 1{,}2k \\le 7{,}5 \\Leftrightarrow -6{,}25 \\le k \\le 6{,}25\\) với \\(k \\in \\mathbb{Z}\\), suy ra \\(k \\in \\{-6; \\dots; 6\\}\\), có tất cả <b>13 vân sáng</b>."
+    },
+    {
+      "id": "p4_q3",
+      "section": "part4",
+      "type": "essay",
+      "points": 1,
+      "prompt": "Một sợi dây đàn hồi \\(OA\\) dài \\(L = 75\\,\\text{cm}\\) có đầu \\(O\\) cố định và đầu \\(A\\) thả tự do. Kích thích cho dây dao động với tần số \\(f = 25\\,\\text{Hz}\\) thì trên dây hình thành sóng dừng ổn định. Biết tốc độ truyền sóng trên dây là \\(v = 15\\,\\text{m/s}\\) và biên độ dao động của bụng sóng là \\(A_b = 4\\,\\text{cm}\\).<br><b>a)</b> Tính bước sóng \\(\\lambda\\) và xác định tổng số nút sóng, tổng số bụng sóng trên dây \\(OA\\).<br><b>b)</b> Chọn trục tọa độ \\(Ox\\) dọc theo sợi dây, gốc \\(O\\) tại đầu cố định. Xác định tọa độ vị trí của tất cả các nút sóng, bụng sóng trên dây và tính biên độ dao động của điểm \\(M\\) có tọa độ \\(x_M = 10\\,\\text{cm}\\).",
+      "placeholder": "Trình bày lần lượt ý a và ý b...",
+      "explain": "<b>a) Tính bước sóng và tìm số nút, số bụng (0,50 điểm):</b><br>• <b>Bước 1:</b> Bước sóng trên dây: \\(\\lambda = \\dfrac{v}{f} = \\dfrac{15}{25} = 0{,}6\\,\\text{m} = 60\\,\\text{cm}\\).<br>• <b>Bước 2:</b> Ta có \\(L = 75\\,\\text{cm} = 5 \\cdot 15 = (2 \\cdot 2 + 1)\\dfrac{\\lambda}{4}\\) ứng với \\(k = 2\\). Vậy trên dây có \\(k + 1 = 3\\) nút sóng và \\(k + 1 = 3\\) bụng sóng.<br><b>b) Tọa độ các nút, các bụng và biên độ tại \\(M\\) (0,50 điểm):</b><br>• <b>Tọa độ 3 nút sóng:</b> \\(x_n = m\\dfrac{\\lambda}{2} = 30m\\;(m = 0;\\; 1;\\; 2)\\), gồm: \\(0\\,\\text{cm};\\; 30\\,\\text{cm};\\; 60\\,\\text{cm}\\).<br>• <b>Tọa độ 3 bụng sóng:</b> \\(x_b = (2m + 1)\\dfrac{\\lambda}{4} = 15(2m + 1)\\;(m = 0;\\; 1;\\; 2)\\), gồm: \\(15\\,\\text{cm};\\; 45\\,\\text{cm};\\; 75\\,\\text{cm}\\).<br>• <b>Biên độ tại \\(x_M = 10\\,\\text{cm}\\):</b> \\(A_M = A_b\\left|\\sin\\left(\\dfrac{2\\pi}{\\lambda}x_M\\right)\\right| = 4\\sin\\left(\\dfrac{2\\pi \\cdot 10}{60}\\right) = 2\\sqrt{3}\\,\\text{cm}\\)."
+    }
+  ]
+}
