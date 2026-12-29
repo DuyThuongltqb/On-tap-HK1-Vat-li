@@ -1,4 +1,4 @@
-# ÔN TẬP CUỐI HỌC KỲ 1 — VẬT LÍ 11
+# ÔN TẬP CUỐI HỌC KỲ 1 — VẬT LÍ 
 
 Ứng dụng thi trực tuyến chạy độc lập trên nền HTML (tương thích hoàn toàn với **điện thoại thông minh** và **máy tính PC**).
 
