@@ -10,7 +10,7 @@
 - **Tối ưu điện thoại & PC:** thanh điều hướng ngón cái, vuốt trái/phải chuyển câu, bảng câu hỏi dạng ngăn kéo trượt, chống tự động zoom iOS, không khóa nhầm khi bật bàn phím ảo điện thoại.
 
 ## Link làm bài trực tuyến (GitHub Pages)
-`https://duythuongltqb.github.io/On-tap-HK1-Vat-li-11/`
+`https://duythuongltqb.github.io/On-tap-HK1-Vat-li/`
 
 ## File chạy độc lập
 Tải về file `on_tap_hk1_vat_li_11.html` (hoặc `index.html`) để mở trực tiếp trên trình duyệt điện thoại hoặc máy tính.
