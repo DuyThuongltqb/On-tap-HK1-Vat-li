@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f766e" />
+  <meta name="theme-color" content="#0284c7" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="author" content="Duy Thuong - THPT Le Thuy" />
-  <title>Ôn tập Cuối học kỳ 1 (2026–2027) — Môn Vật lí (Duy Thuong - THPT Le Thuy)</title>
+  <title>Ôn tập Cuối học kỳ 1 (2026–2027) — Môn Vật lí 11 (Duy Thuong - THPT Le Thuy)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     window.MathJax = {
@@ -33,27 +33,46 @@
   <style>
     :root {
       color-scheme: light;
-      --brand: #0f766e;
-      --brand-dark: #115e59;
-      --brand-soft: #f0fdfa;
+      --brand: #0284c7;
+      --brand-dark: #0369a1;
+      --brand-soft: #e0f2fe;
     }
     * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
-    html, body { touch-action: manipulation; }
+    html, body { touch-action: manipulation; overscroll-behavior: none; }
     body {
       font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #f4f6f8;
+      background-color: #eef6ff;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(34, 211, 238, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 88% 14%, rgba(129, 140, 248, 0.20) 0%, transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(52, 211, 153, 0.16) 0%, transparent 45%),
+        linear-gradient(135deg, #e0f7fa 0%, #eff6ff 45%, #f5f3ff 78%, #ecfdf5 100%);
+      background-attachment: fixed;
       color: #0f172a;
       margin: 0;
     }
-    .brand-header { border-top: 4px solid var(--brand); }
+    .brand-header {
+      border-top: 4px solid #06b6d4;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+    }
     .brand-btn-primary {
-      background-color: var(--brand);
+      background: linear-gradient(135deg, #06b6d4 0%, #2563eb 100%);
       color: #fff;
       border: none;
       cursor: pointer;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.22);
+      transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
     }
-    .brand-btn-primary:hover { background-color: var(--brand-dark); }
-    .brand-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .brand-btn-primary:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.30);
+    }
+    .brand-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; }
+    .question-card {
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.08);
+    }
     .option-card {
       min-height: 46px;
       transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
@@ -62,7 +81,7 @@
     .palette-btn:active { transform: scale(0.94); }
     .passage-box { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
     mjx-container { overflow-x: auto; overflow-y: hidden; max-width: 100%; vertical-align: middle; }
-    body.theme-sepia { background-color: #f4ecd8; color: #2c2416; }
+    body.theme-sepia { background: #f4ecd8 !important; color: #2c2416; }
     body.theme-sepia .question-card,
     body.theme-sepia aside,
     body.theme-sepia header,
@@ -77,12 +96,14 @@
       -webkit-user-select: none;
       -moz-user-select: none;
       user-select: none;
+      -webkit-touch-callout: none;
     }
     .anti-copy textarea,
     .anti-copy input {
       -webkit-user-select: text !important;
       -moz-user-select: text !important;
       user-select: text !important;
+      -webkit-touch-callout: default !important;
     }
     .data-table {
       width: 100%;
@@ -96,16 +117,17 @@
       padding: 6px 8px;
       text-align: left;
     }
-    .data-table thead th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+    .data-table thead th { background: #e0f2fe; font-weight: 700; color: #0f172a; }
     .data-table tbody tr:nth-child(even) td { background: #f8fafc; }
     @media (max-width: 640px) {
       input[type="text"], input[type="tel"], input[type="number"], input[type="password"], input[type="url"], select, textarea {
         font-size: 16px !important; /* Prevent iOS auto-zoom */
       }
-      .question-card { border-radius: 0.75rem; }
+      .question-card { border-radius: 0.85rem; }
     }
     .mobile-safe-bottom { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
     @media print {
+      body:not(.admin-print-allowed) * { display: none !important; }
       .no-print { display: none !important; }
       body { background: #fff !important; }
       #resultBanner { display: block !important; max-width: 100% !important; padding: 0 !important; }
@@ -115,35 +137,35 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Student Login Gate (Read-Only: Phone Number + Name Only) -->
-  <div id="startOverlay" class="no-print fixed inset-0 z-40 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[94vh] overflow-y-auto shadow-2xl border border-slate-200">
-      <div class="bg-[#0f766e] px-5 py-4 text-white flex items-center justify-between gap-3">
+  <div id="startOverlay" class="no-print fixed inset-0 z-40 bg-sky-950/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[94vh] overflow-y-auto shadow-2xl border border-sky-200/80">
+      <div class="bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-500 px-5 py-4 text-white flex items-center justify-between gap-3">
         <div class="min-w-0">
-          <div class="text-[11px] font-semibold uppercase tracking-wider opacity-90">Đề ôn tập Cuối học kỳ 1 • Năm học 2026 – 2027</div>
+          <div class="text-[11px] font-semibold uppercase tracking-wider opacity-95">Đề ôn tập Cuối học kỳ 1 • Năm học 2026 – 2027</div>
           <h2 class="text-base sm:text-xl font-extrabold mt-0.5 leading-tight">ÔN TẬP CUỐI HỌC KỲ 1 — VẬT LÍ 11</h2>
         </div>
-        <div class="w-12 h-11 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center font-extrabold text-xs shrink-0">
+        <div class="w-12 h-11 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center font-extrabold text-xs shrink-0 shadow-xs">
           VL11
         </div>
       </div>
 
       <div class="p-4 sm:p-5 space-y-4">
-        <div class="grid grid-cols-3 gap-2 text-center bg-slate-50 rounded-xl p-3 border border-slate-200">
+        <div class="grid grid-cols-3 gap-2 text-center bg-gradient-to-r from-cyan-50/80 via-sky-50/80 to-indigo-50/80 rounded-xl p-3 border border-sky-100">
           <div>
             <div id="startExamQCount" class="text-lg font-extrabold text-slate-900">25</div>
             <div class="text-[11px] text-slate-500">Câu hỏi</div>
           </div>
-          <div class="border-x border-slate-200">
-            <div id="startExamDuration" class="text-lg font-extrabold text-[#0f766e]">60 phút</div>
+          <div class="border-x border-sky-200/80">
+            <div id="startExamDuration" class="text-lg font-extrabold text-sky-600">45 phút</div>
             <div class="text-[11px] text-slate-500">Thời gian</div>
           </div>
           <div>
-            <div class="text-lg font-extrabold text-slate-900">1 lần</div>
+            <div class="text-lg font-extrabold text-indigo-600">1 lần</div>
             <div class="text-[11px] text-slate-500">Giới hạn thi</div>
           </div>
         </div>
 
-        <div id="startExamTitleBox" class="text-xs sm:text-sm font-semibold text-slate-800 px-3 py-2 rounded-lg bg-slate-50 border border-slate-200"></div>
+        <div id="startExamTitleBox" class="text-xs sm:text-sm font-semibold text-slate-800 px-3 py-2 rounded-lg bg-sky-50/60 border border-sky-200/80"></div>
 
         <div class="space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -151,13 +173,13 @@
               <label class="block text-xs font-semibold text-slate-700 mb-1" for="candidateNameInput">
                 Họ và tên thí sinh <span class="text-rose-600">*</span>
               </label>
-              <input id="candidateNameInput" type="text" autocomplete="name" placeholder="Nhập đầy đủ họ và tên..." class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f766e]" />
+              <input id="candidateNameInput" type="text" autocomplete="name" placeholder="Nhập đầy đủ họ và tên..." class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1" for="candidateClassInput">
                 Lớp <span class="text-slate-400 font-normal">(nếu có)</span>
               </label>
-              <input id="candidateClassInput" type="text" maxlength="15" placeholder="VD: 11A1" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-[#0f766e]" />
+              <input id="candidateClassInput" type="text" maxlength="15" placeholder="VD: 11A1" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-sky-500" />
             </div>
           </div>
 
@@ -165,29 +187,29 @@
             <label class="block text-xs font-semibold text-slate-700 mb-1" for="candidatePhoneInput">
               Số điện thoại đăng nhập (10 số) <span class="text-rose-600">*</span>
             </label>
-            <input id="candidatePhoneInput" type="tel" inputmode="tel" autocomplete="tel" maxlength="14" placeholder="Ví dụ: 0912345678" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm font-mono tracking-wide focus:outline-none focus:ring-2 focus:ring-[#0f766e]" />
+            <input id="candidatePhoneInput" type="tel" inputmode="tel" autocomplete="tel" maxlength="14" placeholder="Ví dụ: 0912345678" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm font-mono tracking-wide focus:outline-none focus:ring-2 focus:ring-sky-500" />
             <p class="text-[11px] text-slate-500 mt-1">Nhập đúng số điện thoại Việt Nam (bắt đầu bằng 03, 05, 07, 08 hoặc 09).</p>
           </div>
         </div>
 
         <!-- Read-only Exam Rules (Not editable by students) -->
-        <div class="p-3 rounded-xl bg-teal-50/75 border border-teal-200 text-xs text-slate-700 space-y-1.5 leading-relaxed">
-          <div class="font-bold text-[#0f766e] uppercase tracking-wide text-[11px]">Quy chế phòng thi (cố định)</div>
+        <div class="p-3 rounded-xl bg-gradient-to-br from-sky-50 to-indigo-50/70 border border-sky-200 text-xs text-slate-700 space-y-1.5 leading-relaxed">
+          <div class="font-bold text-sky-700 uppercase tracking-wide text-[11px]">Quy chế phòng thi nghiêm ngặt (cố định)</div>
           <div>• <b>Mỗi số điện thoại chỉ được làm bài 1 lần duy nhất</b> (kiểm tra cả trên thiết bị và hệ thống).</div>
-          <div>• <b>Giám sát chuyển tab đang BẬT:</b> rời màn hình thi sẽ tự động khóa và nộp bài ngay.</div>
-          <div>• Kết quả và bài làm tự luận được tự động gửi về <b>Google Drive của giáo viên</b>.</div>
-          <div>• Thí sinh không có quyền chỉnh sửa cấu hình đề thi hoặc làm lại bài.</div>
+          <div>• <b>Rời màn hình bị thoát bài ngay lập tức:</b> chuyển tab, chuyển ứng dụng hoặc ẩn trình duyệt sẽ bị out ngay và <b>chốt điểm tại thời điểm rời màn hình</b>.</div>
+          <div>• <b>Chống màn hình nổi &amp; chia đôi màn hình:</b> không bật cửa sổ nổi (Pop-up/Floating), bong bóng chat hoặc chia đôi màn hình trong suốt quá trình thi.</div>
+          <div>• <b>Không xem lại bài sau khi nộp:</b> sau khi nộp bài hoặc bị thoát bài, toàn bộ đề thi và bài làm sẽ bị ẩn và gửi tự động về <b>Google Drive của giáo viên</b>.</div>
         </div>
 
         <div id="startAttemptError" class="hidden p-3 rounded-lg bg-rose-50 border border-rose-300 text-xs text-rose-800 font-semibold leading-relaxed"></div>
 
-        <button id="startExamBtn" type="button" class="brand-btn-primary w-full py-3 rounded-xl text-sm sm:text-base font-bold shadow-sm active:scale-[0.99] transition-transform">
+        <button id="startExamBtn" type="button" class="brand-btn-primary w-full py-3 rounded-xl text-sm sm:text-base font-bold active:scale-[0.99] transition-transform">
           Bắt đầu làm bài →
         </button>
 
         <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
           <span>Tác giả: <strong class="text-slate-700">Duy Thuong - THPT Le Thuy</strong></span>
-          <button id="startAdminLinkBtn" type="button" class="text-slate-400 hover:text-[#0f766e] font-medium">🔒 Giáo viên</button>
+          <button id="startAdminLinkBtn" type="button" class="text-slate-400 hover:text-sky-600 font-medium">🔒 Giáo viên</button>
         </div>
       </div>
     </div>
@@ -207,15 +229,15 @@
 
   <!-- Disqualified / Kicked Out Modal -->
   <div id="kickedModal" class="no-print fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
-    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border-2 border-[#0f766e] overflow-hidden">
-      <div class="bg-[#0f766e] px-5 py-4 text-white text-center">
-        <div class="text-xs font-semibold uppercase tracking-widest opacity-90">Vi phạm quy chế thi</div>
-        <h3 class="text-xl font-extrabold mt-1">BÀI THI ĐÃ TỰ ĐỘNG KHÓA</h3>
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border-2 border-rose-500 overflow-hidden">
+      <div class="bg-gradient-to-r from-rose-600 to-orange-500 px-5 py-4 text-white text-center">
+        <div class="text-xs font-semibold uppercase tracking-widest opacity-95">Vi phạm quy chế phòng thi</div>
+        <h3 class="text-xl font-extrabold mt-1">ĐÃ THOÁT KHỎI BÀI THI</h3>
       </div>
       <div class="p-5 space-y-4 text-center">
         <p id="kickedReasonText" class="text-sm text-slate-700 leading-relaxed"></p>
-        <div id="kickedStatusBox" class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-800">
-          Mỗi số điện thoại chỉ được làm bài 1 lần duy nhất. Bài làm đã được ghi nhận và gửi về hệ thống giáo viên.
+        <div id="kickedStatusBox" class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-800 leading-relaxed">
+          Điểm bài thi đã được chốt theo các câu bạn đã làm tại thời điểm rời màn hình và gửi về hệ thống giáo viên. Bạn không thể quay lại hay xem lại bài thi.
         </div>
         <button id="kickedCloseBtn" type="button" class="w-full py-2.5 rounded-lg text-sm font-bold brand-btn-primary">
           Đóng thông báo
@@ -241,12 +263,12 @@
   <!-- Teacher Admin Panel Modal (Hidden from students, PIN required) -->
   <div id="adminModal" class="no-print fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
-      <div class="px-5 py-3.5 bg-[#0f766e] text-white flex items-center justify-between">
+      <div class="px-5 py-3.5 bg-gradient-to-r from-cyan-600 to-blue-600 text-white flex items-center justify-between">
         <div>
           <h3 class="text-base font-bold">Khu vực Giáo viên — Quản lý &amp; Đồng bộ Google Drive</h3>
-          <p class="text-xs text-teal-100">Thí sinh không thể truy cập hoặc chỉnh sửa mục này.</p>
+          <p class="text-xs text-sky-100">Thí sinh không thể truy cập hoặc chỉnh sửa mục này.</p>
         </div>
-        <button id="closeAdminModalBtn" type="button" class="text-teal-100 hover:text-white text-lg font-bold px-2">✕</button>
+        <button id="closeAdminModalBtn" type="button" class="text-sky-100 hover:text-white text-lg font-bold px-2">✕</button>
       </div>
       <div class="p-4 sm:p-5 overflow-y-auto space-y-5 flex-1 text-xs">
         <!-- Exam Management & Import (Teacher Only) -->
@@ -464,12 +486,12 @@
   </div>
 
   <!-- Sticky Top Bar (Clean, Read-Only for Students) -->
-  <header class="no-print brand-header sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm">
+  <header class="no-print brand-header sticky top-0 z-30 border-b border-sky-200/80 shadow-sm">
     <div class="max-w-[1440px] mx-auto px-3 sm:px-5 min-h-[58px] py-2 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
-        <div class="px-2 h-9 sm:h-10 rounded-lg bg-[#0f766e] text-white font-extrabold flex flex-col items-center justify-center leading-none shrink-0 shadow-xs">
+        <div class="px-2 h-9 sm:h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white font-extrabold flex flex-col items-center justify-center leading-none shrink-0 shadow-sm">
           <span class="text-[11px] sm:text-xs tracking-wide">VL11</span>
-          <span class="text-[8px] sm:text-[9px] font-semibold tracking-wider opacity-90">HK1</span>
+          <span class="text-[8px] sm:text-[9px] font-semibold tracking-wider opacity-95">HK1</span>
         </div>
         <div class="min-w-0">
           <h1 class="text-xs sm:text-sm md:text-base font-bold text-slate-900 leading-tight line-clamp-1">ÔN TẬP CUỐI HK1 — VẬT LÍ 11</h1>
@@ -481,39 +503,39 @@
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <span id="proctorStatusPill" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border bg-teal-50 text-[#0f766e] border-teal-200 whitespace-nowrap">
-          <span class="w-2 h-2 rounded-full bg-[#0f766e] animate-pulse"></span>
+        <span id="proctorStatusPill" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border bg-sky-50 text-sky-700 border-sky-200 whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></span>
           <span id="proctorText">🔒 Giám sát: BẬT</span>
         </span>
 
-        <div id="timerBox" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-800 font-mono text-sm sm:text-base font-bold tabular-nums" title="Thời gian làm bài còn lại">
-          <svg class="w-4 h-4 text-[#0f766e] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <div id="timerBox" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-sky-50/90 border border-sky-200 text-slate-800 font-mono text-sm sm:text-base font-bold tabular-nums" title="Thời gian làm bài còn lại">
+          <svg class="w-4 h-4 text-sky-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="9"></circle>
             <path stroke-linecap="round" d="M12 7v5l3 2"></path>
           </svg>
-          <span id="timerText">60:00</span>
+          <span id="timerText">45:00</span>
         </div>
 
-        <button id="fullscreenBtn" type="button" class="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50" title="Toàn màn hình">
+        <button id="fullscreenBtn" type="button" class="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-lg border border-sky-200 bg-white text-sky-700 hover:bg-sky-50" title="Toàn màn hình">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0-4l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
           </svg>
         </button>
 
-        <button id="submitBtn" type="button" class="brand-btn-primary inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap shadow-xs">
+        <button id="submitBtn" type="button" class="brand-btn-primary inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap">
           Nộp bài
         </button>
       </div>
     </div>
 
     <!-- Section Tabs Bar -->
-    <div class="bg-slate-50 border-t border-slate-200">
+    <div id="sectionTabsBar" class="bg-sky-50/70 border-t border-sky-100">
       <div class="max-w-[1440px] mx-auto px-3 sm:px-5 flex items-center justify-between gap-2 overflow-x-auto py-1.5">
         <nav id="sectionTabs" class="flex items-center gap-1.5 shrink-0" aria-label="Phần thi"></nav>
         <div class="flex items-center gap-2.5 text-xs text-slate-600 shrink-0 pl-2">
           <span id="violationCounterBadge" class="hidden px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-semibold">0 vi phạm</span>
           <span id="progressSummary" class="font-semibold text-slate-700">0/25 đã làm</span>
-          <button id="mobilePaletteToggle" type="button" class="lg:hidden px-2.5 py-1 rounded-md border border-slate-300 bg-white text-slate-700 font-medium hover:bg-slate-100">
+          <button id="mobilePaletteToggle" type="button" class="lg:hidden px-2.5 py-1 rounded-md border border-sky-200 bg-white text-sky-700 font-medium hover:bg-sky-50">
             Bảng câu
           </button>
         </div>
@@ -578,7 +600,7 @@
   </section>
 
   <!-- Main Workspace -->
-  <main class="max-w-[1440px] w-full mx-auto px-3 sm:px-5 pt-4 pb-24 lg:pb-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+  <main id="mainWorkspace" class="max-w-[1440px] w-full mx-auto px-3 sm:px-5 pt-4 pb-24 lg:pb-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
     <!-- Question Area -->
     <section class="lg:col-span-8 xl:col-span-9 min-w-0 space-y-4">
@@ -636,17 +658,17 @@
 
       <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs text-slate-600">
         <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border border-slate-300 bg-white inline-block"></span><span>Chưa làm</span></div>
-        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#0f766e] inline-block"></span><span>Đã làm</span></div>
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sky-600 inline-block"></span><span>Đã làm</span></div>
         <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span><span>Đánh dấu</span></div>
-        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border-2 border-[#0f766e] bg-teal-50 inline-block"></span><span>Đang xem</span></div>
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border-2 border-sky-600 bg-sky-50 inline-block"></span><span>Đang xem</span></div>
       </div>
     </aside>
   </main>
 
-  <footer class="no-print border-t border-slate-200 bg-white/80 text-center text-xs text-slate-500 py-3 px-4 mb-16 lg:mb-0 flex flex-wrap items-center justify-center gap-3">
+  <footer class="no-print border-t border-sky-200/70 bg-white/85 backdrop-blur-sm text-center text-xs text-slate-500 py-3 px-4 mb-16 lg:mb-0 flex flex-wrap items-center justify-center gap-3">
     <span>Tác giả: <strong class="text-slate-700">Duy Thuong - THPT Le Thuy</strong></span>
     <span>•</span>
-    <button id="footerAdminBtn" type="button" class="text-slate-400 hover:text-[#0f766e] font-medium">🔒 Dành cho giáo viên</button>
+    <button id="footerAdminBtn" type="button" class="text-slate-400 hover:text-sky-600 font-medium">🔒 Dành cho giáo viên</button>
   </footer>
 
   <!-- Sticky Mobile Bottom Action Bar (Thumb-friendly for Smartphones) -->
@@ -667,7 +689,7 @@
     <div class="bg-white rounded-xl max-w-md w-full shadow-xl border border-slate-200 p-5 space-y-4">
       <div class="space-y-1">
         <h3 id="submitModalTitle" class="text-lg font-bold text-slate-900">Xác nhận nộp bài?</h3>
-        <p class="text-sm text-slate-600">Sau khi nộp bài, đáp án sẽ bị <b>khóa vĩnh viễn</b> và tự động gửi về Google Drive của giáo viên. Bạn không thể làm lại bằng số điện thoại này.</p>
+        <p class="text-sm text-slate-600">Sau khi nộp bài, bài làm sẽ bị <b>khóa vĩnh viễn</b>, <b>không thể xem lại đề hay bài làm</b> và được tự động gửi về Google Drive của giáo viên. Bạn không thể làm lại bằng số điện thoại này.</p>
       </div>
       <div id="submitStats" class="grid grid-cols-3 gap-2 text-center"></div>
       <div class="flex justify-end gap-2 pt-2">
@@ -1207,7 +1229,10 @@
       timerText: document.getElementById("timerText"),
       fullscreenBtn: document.getElementById("fullscreenBtn"),
       submitBtn: document.getElementById("submitBtn"),
+      sectionTabsBar: document.getElementById("sectionTabsBar"),
       sectionTabs: document.getElementById("sectionTabs"),
+      mainWorkspace: document.getElementById("mainWorkspace"),
+      mobileBottomBar: document.getElementById("mobileBottomBar"),
       violationCounterBadge: document.getElementById("violationCounterBadge"),
       progressSummary: document.getElementById("progressSummary"),
       mobilePaletteToggle: document.getElementById("mobilePaletteToggle"),
@@ -1603,14 +1628,14 @@
         soCauDung: `${sb.perfectCount}/${exam.questions.length}`,
         thoiGianLam: formatTime(usedSec),
         viPham: state.violations || 0,
-        trangThai: state.kickedOut ? `Bị khóa (rời tab lúc ${state.kickTime})` : "Đã nộp bài",
+        trangThai: state.kickedOut ? `Out màn hình lúc ${state.kickTime} (${state.kickReason || "Rời màn hình thi"})` : "Đã nộp bài",
         nhatKyViPham: logs.map((l) => `[${l.time}] ${l.reason}`).join("; "),
         tomTatTuLuan: essaySummaries,
         chiTiet
       };
     }
 
-    async function sendSubmissionToGoogleDrive(isAdminUpdate) {
+    async function sendSubmissionToGoogleDrive(isAdminUpdate, useBeacon) {
       const url = getDriveWebhookUrl();
       if (!url) {
         updateDriveSyncUi("unconfigured");
@@ -1618,13 +1643,27 @@
       }
       updateDriveSyncUi("uploading");
       const payload = buildDriveSubmissionPayload(isAdminUpdate);
+      const bodyStr = JSON.stringify(payload);
+
+      if (useBeacon && navigator.sendBeacon) {
+        try {
+          const blob = new Blob([bodyStr], { type: "text/plain;charset=utf-8" });
+          if (navigator.sendBeacon(url, blob)) {
+            state.driveUploaded = true;
+            saveState();
+            updateDriveSyncUi("success", "");
+            return true;
+          }
+        } catch (e) {}
+      }
 
       try {
         // Use text/plain to avoid CORS preflight with Google Apps Script Web App
         const resp = await fetch(url, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
+          body: bodyStr,
+          keepalive: true
         });
         let data = null;
         try { data = await resp.json(); } catch (e) {}
@@ -1792,9 +1831,22 @@
       if (state.isAdminSession) {
         els.proctorText.textContent = "👑 Chế độ Giáo viên";
         els.proctorStatusPill.className = "hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border bg-emerald-50 text-emerald-800 border-emerald-300 whitespace-nowrap";
+        document.body.classList.add("admin-print-allowed");
       } else {
-        els.proctorText.textContent = "🔒 Giám sát: BẬT";
-        els.proctorStatusPill.className = "hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border bg-teal-50 text-[#0f766e] border-teal-200 whitespace-nowrap";
+        els.proctorText.textContent = "🔒 Giám sát chặt: BẬT";
+        els.proctorStatusPill.className = "hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border bg-sky-50 text-sky-700 border-sky-200 whitespace-nowrap";
+        document.body.classList.remove("admin-print-allowed");
+      }
+
+      // Chặn hoàn toàn thí sinh xem lại đề và bài làm sau khi đã nộp / bị out (chỉ Giáo viên mở bằng PIN mới xem được)
+      const hideExamForStudent = state.submitted && !state.isAdminSession;
+      if (els.mainWorkspace) els.mainWorkspace.classList.toggle("hidden", hideExamForStudent);
+      if (els.sectionTabsBar) els.sectionTabsBar.classList.toggle("hidden", hideExamForStudent);
+      if (els.mobileBottomBar) els.mobileBottomBar.classList.toggle("hidden", hideExamForStudent);
+      if (hideExamForStudent) {
+        els.calcWidget.classList.add("hidden");
+        els.scratchWidget.classList.add("hidden");
+        closeMobilePalette();
       }
 
       if (state.violations > 0) {
@@ -1810,11 +1862,11 @@
         const secQs = sec.id === "all" ? exam.questions : exam.questions.filter((q) => q.section === sec.id);
         const secDone = secQs.filter(isQuestionAnswered).length;
         const cls = isActive
-          ? "bg-[#0f766e] text-white border-[#0f766e]"
-          : "bg-white text-slate-700 border-slate-300 hover:bg-teal-50 hover:border-teal-200";
+          ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white border-transparent shadow-xs"
+          : "bg-white text-slate-700 border-sky-200 hover:bg-sky-50 hover:border-sky-300";
         return `
           <button type="button" data-sec="${esc(sec.id)}" class="section-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border transition-colors whitespace-nowrap ${cls}">
-            ${esc(sec.short || sec.name)} <span class="opacity-75 text-[11px] ml-0.5">${secDone}/${secQs.length}</span>
+            ${esc(sec.short || sec.name)} <span class="opacity-80 text-[11px] ml-0.5">${secDone}/${secQs.length}</span>
           </button>
         `;
       }).join("");
@@ -1865,9 +1917,9 @@
           } else if (flagged) {
             styleCls = "bg-amber-400 text-slate-900 border-amber-500 font-bold";
           } else if (answered) {
-            styleCls = "bg-[#0f766e] text-white border-[#0f766e]";
+            styleCls = "bg-sky-600 text-white border-sky-600";
           }
-          if (isCurrent) styleCls += " ring-2 ring-[#0f766e] ring-offset-1";
+          if (isCurrent) styleCls += " ring-2 ring-cyan-500 ring-offset-1";
           return `
             <button type="button" data-goto="${idx}" class="palette-btn h-10 rounded-lg border text-xs font-semibold flex items-center justify-center relative ${styleCls}" title="Câu ${idx + 1}">
               ${idx + 1}
@@ -1942,8 +1994,8 @@
           const checked = a === opIdx;
           const letter = String.fromCharCode(65 + opIdx);
           let optCls = checked
-            ? "border-[#0f766e] bg-teal-50/70 ring-1 ring-[#0f766e]"
-            : "border-slate-200 bg-white hover:bg-slate-50";
+            ? "border-sky-500 bg-sky-50/80 ring-1 ring-sky-500"
+            : "border-slate-200 bg-white hover:bg-sky-50/40";
           if (canViewResults()) {
             if (opIdx === q.answer) optCls = "border-emerald-500 bg-emerald-50";
             else if (checked && opIdx !== q.answer) optCls = "border-rose-500 bg-rose-50";
@@ -1951,7 +2003,7 @@
           }
           return `
             <label class="option-card flex items-start gap-3 p-3 rounded-lg border cursor-pointer ${state.submitted ? "cursor-default" : ""} ${optCls}">
-              <input type="radio" class="mt-1 w-4 h-4 accent-[#0f766e] shrink-0" name="q_${esc(q.id)}" data-type="mcq" data-qid="${esc(q.id)}" value="${opIdx}" ${checked ? "checked" : ""} ${disabledAttr} />
+              <input type="radio" class="mt-1 w-4 h-4 accent-sky-600 shrink-0" name="q_${esc(q.id)}" data-type="mcq" data-qid="${esc(q.id)}" value="${opIdx}" ${checked ? "checked" : ""} ${disabledAttr} />
               <div class="text-sm sm:text-base text-slate-800 leading-snug"><strong class="mr-1.5">${letter}.</strong>${op}</div>
             </label>
           `;
@@ -2064,9 +2116,9 @@
         <article class="question-card rounded-xl border shadow-sm p-4 sm:p-6 ${borderClass}" data-card-qid="${esc(q.id)}">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-md bg-slate-900 text-white text-xs font-bold">Câu ${globalIndex + 1}</span>
-              <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">${esc(secMeta.short || secMeta.name)}</span>
-              <span class="px-2.5 py-0.5 rounded-md bg-teal-50 text-[#0f766e] text-xs font-medium">${esc(getTypeBadgeLabel(q.type))}</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-gradient-to-r from-cyan-600 to-blue-600 text-white text-xs font-bold">Câu ${globalIndex + 1}</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-xs font-medium">${esc(secMeta.short || secMeta.name)}</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-sky-50 text-sky-700 text-xs font-medium">${esc(getTypeBadgeLabel(q.type))}</span>
               ${statusBadge}
             </div>
             ${!state.submitted ? `
@@ -2094,6 +2146,12 @@
     }
 
     function renderQuestions() {
+      // Không render đề thi cho thí sinh trước khi vào thi hoặc sau khi đã nộp / bị out
+      if ((!state.examStarted || state.submitted) && !state.isAdminSession) {
+        els.questionsContainer.innerHTML = "";
+        els.singleNavBar.classList.add("hidden");
+        return;
+      }
       if (state.viewMode === "single") {
         const q = exam.questions[state.currentIndex];
         els.questionsContainer.innerHTML = q ? buildQuestionCardHtml(q, state.currentIndex) : "";
@@ -2138,10 +2196,13 @@
       }
 
       if (!canViewResults()) {
+        const answeredCount = exam.questions.filter(isQuestionAnswered).length;
         els.resultHeadline.textContent = state.kickedOut
-          ? "⛔ Bài thi đã tự động khóa do vi phạm quy chế"
-          : "✅ Đã nộp bài thành công";
-        els.resultSubline.textContent = `Thí sinh: ${state.candidateName}${state.candidateClass ? " (" + state.candidateClass + ")" : ""} — SĐT: ${state.candidatePhone}. Bài làm đã bị khóa chỉnh sửa; điểm số và lời giải chi tiết chỉ dành cho giáo viên.`;
+          ? "⛔ Đã thoát khỏi bài thi do rời màn hình / vi phạm quy chế"
+          : "✅ Đã hoàn thành và nộp bài thành công";
+        els.resultSubline.textContent = state.kickedOut
+          ? `Thí sinh: ${state.candidateName}${state.candidateClass ? " (" + state.candidateClass + ")" : ""} — SĐT: ${state.candidatePhone}. Đã chốt kết quả (${answeredCount}/${exam.questions.length} câu đã làm) tại thời điểm rời màn hình (${state.kickTime || state.submittedAt}) và gửi về hệ thống giáo viên. Học sinh không thể xem lại đề thi hoặc bài làm.`
+          : `Thí sinh: ${state.candidateName}${state.candidateClass ? " (" + state.candidateClass + ")" : ""} — SĐT: ${state.candidatePhone}. Đã ghi nhận ${answeredCount}/${exam.questions.length} câu lúc ${state.submittedAt || ""}. Bài thi đã đóng hoàn toàn; học sinh không thể xem lại đề thi hoặc bài làm.`;
         els.adminUnlockResultsBtn.classList.remove("hidden");
         els.reviewModeAllBtn.classList.add("hidden");
         els.reviewModeWrongBtn.classList.add("hidden");
@@ -2150,7 +2211,7 @@
         els.adminExportBar.classList.add("hidden");
         if (state.violations > 0 || state.kickedOut) {
           els.violationReportBox.classList.remove("hidden");
-          els.violationReportBox.innerHTML = `<div class="font-bold">Ghi nhận vi phạm: ${state.violations} lần${state.kickedOut ? " (bị khóa tự động)" : ""}.</div>`;
+          els.violationReportBox.innerHTML = `<div class="font-bold">Ghi nhận vi phạm: ${state.violations} lần${state.kickedOut ? ` — Tự động thoát &amp; chốt điểm lúc ${esc(state.kickTime || "")} (${esc(state.kickReason || "Rời màn hình thi")})` : ""}.</div>`;
         } else {
           els.violationReportBox.classList.add("hidden");
         }
@@ -2256,6 +2317,7 @@
 
     function finalizeSubmit() {
       if (state.submitted) return;
+      stopProctorMonitor();
       state.submitted = true;
       state.submittedAt = new Date().toLocaleString("vi-VN");
       state.reviewOnlyWrong = false;
@@ -2280,8 +2342,13 @@
       saveState();
       renderAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
-      showToast("Đã nộp bài! Đang gửi bài làm lên Google Drive của giáo viên...");
+      showToast("Đã nộp bài và khóa xem lại! Đang gửi bài làm lên Google Drive...");
       sendSubmissionToGoogleDrive(false);
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      } catch (e) {}
     }
 
     // Login Flow (Strict Phone Validation + Local & Cloud 1-Attempt Lock)
@@ -2304,6 +2371,13 @@
       if (!isValidVietnamPhone(phone)) {
         showErr("Số điện thoại không hợp lệ. Vui lòng nhập đúng 10 chữ số (bắt đầu bằng 03, 05, 07, 08 hoặc 09).");
         els.candidatePhoneInput.focus();
+        return;
+      }
+
+      // 0. Kiểm tra chế độ màn hình nổi / chia đôi màn hình trước khi cho vào thi
+      const preScreenErr = detectFloatingOrSplitScreen(true);
+      if (preScreenErr) {
+        showErr(`⚠️ ${preScreenErr}. Vui lòng đóng màn hình nổi / bong bóng chat và mở trình duyệt toàn màn hình trước khi bắt đầu làm bài!`);
         return;
       }
 
@@ -2343,17 +2417,136 @@
       saveState();
       renderAll();
       startTimer();
-      showToast("Đã vào phòng thi — Chúc bạn làm bài tốt!");
+      showToast("Đã vào phòng thi — Không rời màn hình hoặc mở màn hình nổi!");
+
+      // Yêu cầu toàn màn hình (hỗ trợ cả PC và Android Chrome) để chống màn hình nổi
+      examEnteredFullscreen = false;
       try {
-        if (!window.matchMedia("(pointer: coarse)").matches && document.documentElement.requestFullscreen) {
-          document.documentElement.requestFullscreen().catch(() => {});
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().then(() => {
+            examEnteredFullscreen = Boolean(document.fullscreenElement);
+          }).catch(() => {});
         }
       } catch (e) {}
+      resetExamScreenBaseline();
+      startProctorMonitor();
     });
 
-    // Proctoring (Smart Mobile + PC Anti-Tab-Switch)
+    // Proctoring (Strict Exit-on-Leave + Anti-Floating-Window / Anti-Split-Screen for Mobile & PC)
     let lastViolationTs = 0;
+    let examEnteredFullscreen = false;
+    let examBaseline = null;
+    let proctorMonitorInterval = null;
+    let resizeCheckTimer = null;
     const isTouchDevice = () => window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+
+    function resetExamScreenBaseline() {
+      const capture = () => {
+        examBaseline = {
+          w: window.innerWidth,
+          h: window.innerHeight,
+          landscape: window.innerWidth > window.innerHeight,
+          readyAt: Date.now() + 900
+        };
+      };
+      capture();
+      setTimeout(capture, 700);
+    }
+
+    function detectFloatingOrSplitScreen(isPreCheck) {
+      try {
+        const iw = window.innerWidth || 0;
+        const ih = window.innerHeight || 0;
+        const ow = window.outerWidth || iw;
+        const oh = window.outerHeight || ih;
+        const isLandscape = iw > ih;
+        const sw = isLandscape ? Math.max(screen.width || 0, screen.height || 0) : Math.min(screen.width || 0, screen.height || 0);
+        const sh = isLandscape ? Math.min(screen.width || 0, screen.height || 0) : Math.max(screen.width || 0, screen.height || 0);
+        const availW = screen.availWidth || sw;
+        const availH = screen.availHeight || sh;
+        const editableFocused = !isPreCheck && isEditableTarget(document.activeElement);
+
+        if (isTouchDevice()) {
+          // Chặn chia đôi màn hình ngang hoặc cửa sổ nổi (Pop-up / Floating Window)
+          if (sw > 0 && iw / sw < 0.84) {
+            return "Phát hiện cửa sổ thu nhỏ / chia đôi màn hình hoặc màn hình nổi";
+          }
+          if (sw > 0 && ow > 0 && ow / sw < 0.85) {
+            return "Phát hiện chế độ màn hình nổi (Floating / Pop-up Window)";
+          }
+          // Chặn chia đôi màn hình dọc hoặc cửa sổ nổi khi không mở bàn phím ảo
+          if (!editableFocused && sh > 0 && ih / sh < 0.58) {
+            return "Phát hiện chia đôi màn hình dọc hoặc màn hình nổi";
+          }
+          if (!editableFocused && sh > 0 && oh > 0 && oh / sh < 0.65) {
+            return "Phát hiện chế độ màn hình nổi (Pop-up View / Split-Screen)";
+          }
+          // So sánh thay đổi kích thước đột ngột trong lúc đang thi
+          if (!isPreCheck && examBaseline && Date.now() > examBaseline.readyAt) {
+            const sameOrient = (iw > ih) === examBaseline.landscape;
+            if (sameOrient) {
+              if (examBaseline.w > 0 && iw < examBaseline.w * 0.84) {
+                return "Thu nhỏ chiều ngang trình duyệt (màn hình nổi / chia đôi màn hình)";
+              }
+              if (!editableFocused && examBaseline.h > 0 && ih < examBaseline.h * 0.72) {
+                return "Thu nhỏ khung hình thi bất thường (màn hình nổi / chia đôi màn hình)";
+              }
+            }
+          }
+        } else {
+          // Trên máy tính PC: yêu cầu cửa sổ lớn (chặn cửa sổ nổi nhỏ / chia đôi cửa sổ)
+          if (isPreCheck && availW > 0 && availH > 0) {
+            if (ow < availW * 0.72 || oh < availH * 0.68) {
+              return "Cửa sổ trình duyệt đang quá nhỏ hoặc chia đôi màn hình";
+            }
+          }
+          if (!isPreCheck && examBaseline && Date.now() > examBaseline.readyAt) {
+            if (examBaseline.w > 0 && iw < examBaseline.w * 0.82) {
+              return "Thu nhỏ cửa sổ trình duyệt / chia đôi màn hình trên máy tính";
+            }
+            if (examBaseline.h > 0 && ih < examBaseline.h * 0.75) {
+              return "Thu nhỏ chiều cao cửa sổ trình duyệt khi đang thi";
+            }
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function stopProctorMonitor() {
+      if (proctorMonitorInterval) {
+        clearInterval(proctorMonitorInterval);
+        proctorMonitorInterval = null;
+      }
+      if (resizeCheckTimer) {
+        clearTimeout(resizeCheckTimer);
+        resizeCheckTimer = null;
+      }
+    }
+
+    function startProctorMonitor() {
+      stopProctorMonitor();
+      proctorMonitorInterval = setInterval(() => {
+        if (!state.examStarted || state.submitted || state.isAdminSession) {
+          stopProctorMonitor();
+          return;
+        }
+        if (isAdminOrSystemModalOpen()) return;
+        // Bắt các ứng dụng màn hình nổi / bong bóng chat / cửa sổ nổi cướp tiêu điểm (focus)
+        if (document.hidden) {
+          handleProctorViolation("Rời màn hình thi / ẩn trình duyệt");
+          return;
+        }
+        if (!document.hasFocus()) {
+          handleProctorViolation("Mất tiêu điểm màn hình thi (rời cửa sổ hoặc chạm vào màn hình nổi / bong bóng chat)");
+          return;
+        }
+        const screenErr = detectFloatingOrSplitScreen(false);
+        if (screenErr) {
+          handleProctorViolation(screenErr);
+        }
+      }, 450);
+    }
 
     function isAnyModalOpen() {
       return (
@@ -2366,8 +2559,18 @@
       );
     }
 
-    function forceExitDueToViolation(reason) {
+    function isAdminOrSystemModalOpen() {
+      return (
+        !els.kickedModal.classList.contains("hidden") ||
+        !els.pinModal.classList.contains("hidden") ||
+        !els.adminModal.classList.contains("hidden") ||
+        !els.importModal.classList.contains("hidden")
+      );
+    }
+
+    function forceExitDueToViolation(reason, useBeacon) {
       if (state.submitted) return;
+      stopProctorMonitor();
       const nowStr = new Date().toLocaleTimeString("vi-VN");
       state.kickedOut = true;
       state.kickReason = reason;
@@ -2377,8 +2580,10 @@
       state.viewMode = "list";
       state.activeSection = "all";
       clearInterval(timerInterval);
+      els.submitModal.classList.add("hidden");
 
       const sb = computeScoreBreakdown();
+      const answeredCount = exam.questions.filter(isQuestionAnswered).length;
       recordCompletedPhone(state.candidatePhone, {
         name: state.candidateName,
         className: state.candidateClass,
@@ -2393,10 +2598,10 @@
 
       saveState();
       renderAll();
-      els.kickedReasonText.textContent = `Thí sinh ${state.candidateName} (SĐT: ${state.candidatePhone}) đã bị tự động khóa bài thi lúc ${nowStr} do: ${reason}.`;
+      els.kickedReasonText.textContent = `Thí sinh ${state.candidateName} (SĐT: ${state.candidatePhone}) đã bị thoát khỏi bài thi lúc ${nowStr} do: ${reason}. Đã chốt kết quả ${answeredCount}/${exam.questions.length} câu đã làm tính đến thời điểm rời màn hình.`;
       els.warningModal.classList.add("hidden");
       els.kickedModal.classList.remove("hidden");
-      sendSubmissionToGoogleDrive(false);
+      sendSubmissionToGoogleDrive(false, Boolean(useBeacon));
 
       try {
         if (document.fullscreenElement && document.exitFullscreen) {
@@ -2405,11 +2610,11 @@
       } catch (e) {}
     }
 
-    function handleProctorViolation(reason) {
+    function handleProctorViolation(reason, useBeacon) {
       if (!state.examStarted || state.submitted || state.isAdminSession) return;
-      if (isAnyModalOpen()) return;
+      if (isAdminOrSystemModalOpen()) return;
       const now = Date.now();
-      if (now - lastViolationTs < 600) return;
+      if (now - lastViolationTs < 400) return;
       lastViolationTs = now;
 
       state.violations = (state.violations || 0) + 1;
@@ -2419,7 +2624,7 @@
       renderHeaderMeta();
 
       if (state.violations > APP_CONFIG.maxWarnings) {
-        forceExitDueToViolation(reason);
+        forceExitDueToViolation(reason, useBeacon);
       } else {
         els.warningModalMsg.textContent = `Hệ thống phát hiện bạn rời màn hình thi (${reason}) — Lần ${state.violations}/${APP_CONFIG.maxWarnings}.`;
         els.warningModal.classList.remove("hidden");
@@ -2427,19 +2632,63 @@
     }
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) handleProctorViolation("Chuyển sang tab/ứng dụng khác hoặc ẩn trình duyệt");
+      if (document.hidden) handleProctorViolation("Chuyển sang tab/ứng dụng khác hoặc ẩn trình duyệt", true);
+    });
+
+    window.addEventListener("pagehide", () => {
+      if (state.examStarted && !state.submitted && !state.isAdminSession) {
+        handleProctorViolation("Đóng trình duyệt hoặc rời khỏi trang thi", true);
+      }
     });
 
     window.addEventListener("blur", () => {
-      if (isTouchDevice()) return; // Avoid false triggers from mobile soft keyboards / pickers
+      if (!state.examStarted || state.submitted || state.isAdminSession) return;
       setTimeout(() => {
-        if (!document.hasFocus()) handleProctorViolation("Rời khỏi cửa sổ phòng thi");
-      }, 200);
+        if (!document.hasFocus() && state.examStarted && !state.submitted && !state.isAdminSession) {
+          handleProctorViolation("Rời khỏi màn hình thi hoặc chạm vào màn hình nổi / ứng dụng khác", false);
+        }
+      }, 220);
     });
 
     document.addEventListener("fullscreenchange", () => {
-      if (!isTouchDevice() && !document.fullscreenElement && state.examStarted && !state.submitted && !state.isAdminSession) {
-        handleProctorViolation("Thoát chế độ toàn màn hình");
+      if (document.fullscreenElement) {
+        examEnteredFullscreen = true;
+        resetExamScreenBaseline();
+        return;
+      }
+      if (examEnteredFullscreen && state.examStarted && !state.submitted && !state.isAdminSession) {
+        handleProctorViolation("Thoát chế độ toàn màn hình (nghi vấn mở màn hình nổi / rời bài thi)");
+      }
+    });
+
+    function scheduleViewportGuardCheck() {
+      if (!state.examStarted || state.submitted || state.isAdminSession) return;
+      if (resizeCheckTimer) clearTimeout(resizeCheckTimer);
+      resizeCheckTimer = setTimeout(() => {
+        const curLandscape = window.innerWidth > window.innerHeight;
+        if (examBaseline && curLandscape !== examBaseline.landscape) {
+          // Xoay ngang/dọc bình thường: chỉ cập nhật chuẩn nếu vẫn toàn màn hình, ngược lại khóa bài ngay
+          const errAfterRotate = detectFloatingOrSplitScreen(true);
+          if (errAfterRotate) {
+            handleProctorViolation(errAfterRotate);
+          } else {
+            resetExamScreenBaseline();
+          }
+          return;
+        }
+        const err = detectFloatingOrSplitScreen(false);
+        if (err) handleProctorViolation(err);
+      }, 320);
+    }
+
+    window.addEventListener("resize", scheduleViewportGuardCheck);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", scheduleViewportGuardCheck);
+    }
+    window.addEventListener("dragstart", (e) => { if (!isEditableTarget(e.target)) e.preventDefault(); });
+    window.addEventListener("beforeprint", (e) => {
+      if (!state.isAdminSession) {
+        showToast("Đã khóa tính năng in / lưu đề thi.");
       }
     });
 
@@ -2467,9 +2716,15 @@
       }
     });
     document.addEventListener("keydown", (e) => {
-      if (isEditableTarget(e.target)) return;
+      if (state.isAdminSession) return;
       const key = (e.key || "").toLowerCase();
       const mod = e.ctrlKey || e.metaKey;
+      if (key === "printscreen" || (mod && key === "p")) {
+        e.preventDefault();
+        showToast("Đã khóa chụp màn hình / in đề trong phòng thi.");
+        return;
+      }
+      if (isEditableTarget(e.target)) return;
       if ((mod && (key === "c" || key === "x" || key === "a" || key === "s" || key === "u")) || key === "f12" || (mod && e.shiftKey && (key === "i" || key === "j"))) {
         e.preventDefault();
       }
@@ -3582,6 +3837,10 @@ Lời giải: Sóng ngang có phương dao động vuông góc phương truyền
       applyUxPrefs();
       renderAll();
       startTimer();
+      if (state.examStarted && !state.submitted && !state.isAdminSession) {
+        resetExamScreenBaseline();
+        startProctorMonitor();
+      }
     }
 
     bootApp();
