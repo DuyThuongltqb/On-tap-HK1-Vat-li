@@ -1635,40 +1635,49 @@
       };
     }
 
-    async function sendSubmissionToGoogleDrive(isAdminUpdate, useBeacon) {
+    let isUploadingDrive = false;
+
+    async function sendSubmissionToGoogleDrive(isAdminUpdate, isPageUnload) {
       const url = getDriveWebhookUrl();
       if (!url) {
         updateDriveSyncUi("unconfigured");
         return false;
       }
-      updateDriveSyncUi("uploading");
+      if (isUploadingDrive && !isPageUnload) return false;
       const payload = buildDriveSubmissionPayload(isAdminUpdate);
       const bodyStr = JSON.stringify(payload);
 
-      if (useBeacon && navigator.sendBeacon) {
+      // Chỉ dùng fetch keepalive no-cors khi trang thực sự đang bị đóng (pagehide)
+      if (isPageUnload) {
         try {
-          const blob = new Blob([bodyStr], { type: "text/plain;charset=utf-8" });
-          if (navigator.sendBeacon(url, blob)) {
-            state.driveUploaded = true;
-            saveState();
-            updateDriveSyncUi("success", "");
-            return true;
-          }
+          fetch(url, {
+            method: "POST",
+            mode: "no-cors",
+            credentials: "omit",
+            keepalive: true,
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: bodyStr
+          }).catch(() => {});
         } catch (e) {}
+        return false;
       }
 
+      isUploadingDrive = true;
+      updateDriveSyncUi("uploading");
+
       try {
-        // Use text/plain to avoid CORS preflight with Google Apps Script Web App
+        // Dùng text/plain + credentials: "omit" để tránh CORS preflight và lỗi đa tài khoản Google trên Apps Script
         const resp = await fetch(url, {
           method: "POST",
+          credentials: "omit",
+          redirect: "follow",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: bodyStr,
-          keepalive: true
+          body: bodyStr
         });
         let data = null;
         try { data = await resp.json(); } catch (e) {}
 
-        if (data && data.ok) {
+        if (data && data.ok === true) {
           state.driveUploaded = true;
           if (data.fileUrl) state.driveFileUrl = data.fileUrl;
           saveState();
@@ -1681,31 +1690,48 @@
           updateDriveSyncUi("duplicate");
           return true;
         }
-        // Fallback if response opaque or unexpected
-        if (resp.ok || resp.type === "opaque") {
-          state.driveUploaded = true;
-          saveState();
-          updateDriveSyncUi("success", "");
-          return true;
+        if (data && data.ok === false) {
+          throw new Error(data.error || "Google Apps Script từ chối ghi dữ liệu");
         }
-        throw new Error((data && data.error) || `HTTP ${resp.status}`);
+        if (resp.ok && data === null) {
+          // Đọc phản hồi không phải JSON: kiểm tra lại trên Sheet để chắc chắn đã ghi
+          const verify = await checkCloudPhoneAttempt(state.candidatePhone);
+          if (verify.alreadySubmitted) {
+            state.driveUploaded = true;
+            saveState();
+            updateDriveSyncUi("success", "");
+            return true;
+          }
+          throw new Error("Không nhận được xác nhận từ Google Sheets");
+        }
+        throw new Error(`HTTP ${resp.status}`);
       } catch (err) {
-        // Secondary no-cors attempt in case browser blocked CORS redirect read
+        // Dự phòng no-cors (khi mở file HTML cục bộ file://), sau đó kiểm tra lại bằng JSONP xem đã vào Sheet chưa
         try {
           await fetch(url, {
             method: "POST",
             mode: "no-cors",
+            credentials: "omit",
+            redirect: "follow",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload)
+            body: bodyStr
           });
-          state.driveUploaded = true;
-          saveState();
-          updateDriveSyncUi("success", "");
-          return true;
+          await new Promise((r) => setTimeout(r, 1500));
+          const verify = await checkCloudPhoneAttempt(state.candidatePhone);
+          if (verify.alreadySubmitted || location.protocol === "file:") {
+            state.driveUploaded = true;
+            saveState();
+            updateDriveSyncUi("success", "");
+            return true;
+          }
+          updateDriveSyncUi("error");
+          return false;
         } catch (err2) {
           updateDriveSyncUi("error");
           return false;
         }
+      } finally {
+        isUploadingDrive = false;
       }
     }
 
@@ -2632,12 +2658,25 @@
     }
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) handleProctorViolation("Chuyển sang tab/ứng dụng khác hoặc ẩn trình duyệt", true);
+      if (document.hidden) {
+        handleProctorViolation("Chuyển sang tab/ứng dụng khác hoặc ẩn trình duyệt", false);
+      } else if (state.submitted && !state.driveUploaded) {
+        // Khi học sinh quay lại tab sau khi bị out, tự động kiểm tra và gửi lại nếu lần gửi trong nền bị trình duyệt tạm dừng
+        sendSubmissionToGoogleDrive(false, false);
+      }
+    });
+
+    window.addEventListener("online", () => {
+      if (state.submitted && !state.driveUploaded) {
+        sendSubmissionToGoogleDrive(false, false);
+      }
     });
 
     window.addEventListener("pagehide", () => {
       if (state.examStarted && !state.submitted && !state.isAdminSession) {
         handleProctorViolation("Đóng trình duyệt hoặc rời khỏi trang thi", true);
+      } else if (state.submitted && !state.driveUploaded) {
+        sendSubmissionToGoogleDrive(false, true);
       }
     });
 
@@ -3840,6 +3879,8 @@ Lời giải: Sóng ngang có phương dao động vuông góc phương truyền
       if (state.examStarted && !state.submitted && !state.isAdminSession) {
         resetExamScreenBaseline();
         startProctorMonitor();
+      } else if (state.submitted && !state.driveUploaded) {
+        sendSubmissionToGoogleDrive(false, false);
       }
     }
 
