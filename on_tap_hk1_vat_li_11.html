@@ -136,7 +136,7 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Student Login Gate (Read-Only: Phone Number + Name Only) -->
+  <!-- Student Login Gate (Read-Only: Name + Class Only) -->
   <div id="startOverlay" class="no-print fixed inset-0 z-40 bg-sky-950/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full max-h-[94vh] overflow-y-auto shadow-2xl border border-sky-200/80">
       <div class="bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-500 px-5 py-4 text-white flex items-center justify-between gap-3">
@@ -177,31 +177,28 @@
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1" for="candidateClassInput">
-                Lớp <span class="text-slate-400 font-normal">(nếu có)</span>
+                Lớp <span class="text-rose-600">*</span>
               </label>
               <input id="candidateClassInput" type="text" maxlength="15" placeholder="VD: 11A1" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-sky-500" />
             </div>
           </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1" for="candidatePhoneInput">
-              Số điện thoại đăng nhập (10 số) <span class="text-rose-600">*</span>
-            </label>
-            <input id="candidatePhoneInput" type="tel" inputmode="tel" autocomplete="tel" maxlength="14" placeholder="Ví dụ: 0912345678" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm font-mono tracking-wide focus:outline-none focus:ring-2 focus:ring-sky-500" />
-            <p class="text-[11px] text-slate-500 mt-1">Nhập đúng số điện thoại Việt Nam (bắt đầu bằng 03, 05, 07, 08 hoặc 09).</p>
-          </div>
+          <p class="text-[11px] text-slate-500">Nhập chính xác <b>Họ và tên</b> và <b>Lớp</b> (VD: Nguyễn Văn An — 11A1) để hệ thống ghi nhận điểm về Google Sheets của giáo viên.</p>
         </div>
 
         <!-- Read-only Exam Rules (Not editable by students) -->
         <div class="p-3 rounded-xl bg-gradient-to-br from-sky-50 to-indigo-50/70 border border-sky-200 text-xs text-slate-700 space-y-1.5 leading-relaxed">
           <div class="font-bold text-sky-700 uppercase tracking-wide text-[11px]">Quy chế phòng thi nghiêm ngặt (cố định)</div>
-          <div>• <b>Mỗi số điện thoại chỉ được làm bài 1 lần duy nhất</b> (kiểm tra cả trên thiết bị và hệ thống).</div>
+          <div>• <b>Mỗi thí sinh chỉ được làm bài 1 lần duy nhất</b> (nếu cần thi lại phải được <b>giáo viên duyệt</b>).</div>
           <div>• <b>Rời màn hình bị thoát bài ngay lập tức:</b> chuyển tab, chuyển ứng dụng hoặc ẩn trình duyệt sẽ bị out ngay và <b>chốt điểm tại thời điểm rời màn hình</b>.</div>
           <div>• <b>Chống màn hình nổi &amp; chia đôi màn hình:</b> không bật cửa sổ nổi (Pop-up/Floating), bong bóng chat hoặc chia đôi màn hình trong suốt quá trình thi.</div>
           <div>• <b>Không xem lại bài sau khi nộp:</b> sau khi nộp bài hoặc bị thoát bài, toàn bộ đề thi và bài làm sẽ bị ẩn và gửi tự động về <b>Google Drive của giáo viên</b>.</div>
         </div>
 
+        <div id="startRetakeApprovedBox" class="hidden p-3 rounded-lg bg-emerald-50 border border-emerald-300 text-xs text-emerald-800 font-semibold leading-relaxed"></div>
         <div id="startAttemptError" class="hidden p-3 rounded-lg bg-rose-50 border border-rose-300 text-xs text-rose-800 font-semibold leading-relaxed"></div>
+        <button id="startOpenRetakeBtn" type="button" class="hidden w-full py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-indigo-300 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition-colors">
+          🎫 Đã có mã duyệt thi lại / Giáo viên duyệt thi lại
+        </button>
 
         <button id="startExamBtn" type="button" class="brand-btn-primary w-full py-3 rounded-xl text-sm sm:text-base font-bold active:scale-[0.99] transition-transform">
           Bắt đầu làm bài →
@@ -239,9 +236,53 @@
         <div id="kickedStatusBox" class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-800 leading-relaxed">
           Điểm bài thi đã được chốt theo các câu bạn đã làm tại thời điểm rời màn hình và gửi về hệ thống giáo viên. Bạn không thể quay lại hay xem lại bài thi.
         </div>
-        <button id="kickedCloseBtn" type="button" class="w-full py-2.5 rounded-lg text-sm font-bold brand-btn-primary">
-          Đóng thông báo
-        </button>
+        <div class="flex flex-col gap-2">
+          <button id="kickedRequestRetakeBtn" type="button" class="w-full py-2.5 rounded-lg text-sm font-bold border border-indigo-300 bg-indigo-50 text-indigo-700 hover:bg-indigo-100">
+            🎫 Xin duyệt thi lại (Nhập mã hoặc GV duyệt)
+          </button>
+          <button id="kickedCloseBtn" type="button" class="w-full py-2.5 rounded-lg text-sm font-bold brand-btn-primary">
+            Đóng thông báo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher Retake Approval Modal (Remote 6-char Code OR Direct Teacher PIN) -->
+  <div id="retakeApprovalModal" class="no-print fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-sky-200 overflow-hidden">
+      <div class="px-5 py-3.5 bg-gradient-to-r from-indigo-600 to-sky-600 text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold">🎫 Duyệt thi lại (Giáo viên cấp phép)</h3>
+          <p class="text-[11px] text-sky-100">Chỉ mở thi lại khi có mã duyệt từ xa hoặc PIN giáo viên.</p>
+        </div>
+        <button id="closeRetakeModalBtn" type="button" class="text-sky-100 hover:text-white text-lg font-bold px-2">✕</button>
+      </div>
+      <div class="p-4 sm:p-5 space-y-4 text-xs">
+        <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 space-y-1">
+          <div class="font-bold text-sky-800">Thông tin thí sinh xin thi lại:</div>
+          <div id="retakeStudentSummary" class="text-slate-700 font-semibold"></div>
+        </div>
+
+        <!-- Option 1: Remote Retake Code from Teacher -->
+        <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-2">
+          <div class="font-bold text-indigo-800 uppercase tracking-wide text-[11px]">Cách 1: Nhập mã duyệt thi lại (GV gửi qua Zalo)</div>
+          <div class="flex gap-2">
+            <input id="retakeCodeInput" type="text" maxlength="10" autocomplete="off" placeholder="VD: K7M9P2" class="flex-1 px-3 py-2 rounded-lg border border-indigo-300 bg-white text-sm font-mono uppercase tracking-widest focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button id="verifyRetakeCodeBtn" type="button" class="px-3.5 py-2 rounded-lg brand-btn-primary font-bold whitespace-nowrap">Xác nhận mã</button>
+          </div>
+        </div>
+
+        <!-- Option 2: Direct Teacher PIN on this device -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="font-bold text-slate-800 uppercase tracking-wide text-[11px]">Cách 2: Giáo viên duyệt trực tiếp trên máy này</div>
+          <div class="flex gap-2">
+            <input id="retakeTeacherPinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="Nhập mã PIN giáo viên..." class="flex-1 px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <button id="approveRetakeByPinBtn" type="button" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold whitespace-nowrap">🔓 Duyệt ngay</button>
+          </div>
+        </div>
+
+        <div id="retakeModalMsg" class="hidden p-2.5 rounded-lg text-xs font-semibold"></div>
       </div>
     </div>
   </div>
@@ -303,10 +344,54 @@
           <div id="adminWebhookStatus" class="text-xs font-medium text-slate-600"></div>
         </div>
 
-        <!-- Submitted Phones History on this device -->
+        <!-- Teacher Retake Approval Center -->
+        <div class="p-3.5 rounded-xl bg-gradient-to-br from-indigo-50/90 to-sky-50/80 border border-indigo-200 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-bold text-indigo-800 uppercase tracking-wide">🎫 Duyệt thi lại cho học sinh (Cấp mã từ xa / Duyệt trực tiếp)</div>
+          </div>
+          <p class="text-slate-600 leading-relaxed">
+            Nhập đúng <b>Họ tên</b> và <b>Lớp</b> của học sinh cần thi lại để cấp <b>Mã duyệt 1 lần dùng</b> (gửi qua Zalo — chỉ dùng được cho đúng học sinh đó và đúng lần thi đó, không cần lộ mã PIN giáo viên) hoặc duyệt trực tiếp trên máy này.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-6 gap-2">
+            <div class="sm:col-span-6">
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Áp dụng cho đề thi:</label>
+              <select id="adminRetakeExamSelect" class="w-full px-2.5 py-2 rounded-lg border border-indigo-200 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+            </div>
+            <input id="adminRetakeNameInput" type="text" placeholder="Họ và tên học sinh..." class="sm:col-span-3 px-3 py-2 rounded-lg border border-indigo-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="adminRetakeClassInput" type="text" maxlength="15" placeholder="Lớp (VD: 11A1)" class="sm:col-span-2 px-3 py-2 rounded-lg border border-indigo-200 bg-white text-xs uppercase focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <select id="adminRetakeAttemptSelect" class="sm:col-span-1 px-2 py-2 rounded-lg border border-indigo-200 bg-white text-xs font-semibold text-indigo-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="2">Lần 2</option>
+              <option value="3">Lần 3</option>
+              <option value="4">Lần 4</option>
+              <option value="5">Lần 5</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="adminGenRetakeCodeBtn" type="button" class="px-3.5 py-2 rounded-lg brand-btn-primary font-bold">
+              🎫 Tạo mã duyệt thi lại
+            </button>
+            <button id="adminApproveDirectRetakeBtn" type="button" class="px-3.5 py-2 rounded-lg font-bold bg-emerald-600 hover:bg-emerald-700 text-white">
+              ✅ Duyệt thi lại ngay trên máy này
+            </button>
+          </div>
+          <div id="adminRetakeResultBox" class="hidden p-3 rounded-lg bg-white border border-indigo-300 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-[11px] text-slate-500">Mã duyệt thi lại (chỉ dùng 1 lần):</div>
+                <div id="adminRetakeCodeDisplay" class="text-xl font-extrabold font-mono tracking-widest text-indigo-700"></div>
+              </div>
+              <button id="adminCopyRetakeMsgBtn" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs">
+                📋 Copy gửi Zalo cho HS
+              </button>
+            </div>
+            <div id="adminRetakeMsgPreview" class="text-[11px] text-slate-600 bg-slate-50 p-2 rounded border border-slate-200"></div>
+          </div>
+        </div>
+
+        <!-- Submitted Students History on this device -->
         <div class="space-y-2">
           <div class="flex items-center justify-between">
-            <div class="font-bold text-slate-800 uppercase tracking-wide">Danh sách SĐT đã nộp trên thiết bị này</div>
+            <div class="font-bold text-slate-800 uppercase tracking-wide">Danh sách thí sinh đã nộp trên thiết bị này</div>
             <span id="adminAttemptCount" class="text-slate-500 font-semibold">0 thí sinh</span>
           </div>
           <div id="adminAttemptList" class="space-y-2 max-h-56 overflow-y-auto"></div>
@@ -349,7 +434,7 @@
             </div>
           </div>
           <p class="text-slate-600 leading-relaxed">
-            Chỉ cần upload file đề <code>.txt</code> (copy từ Word) hoặc <code>.json</code> vào thư mục <b>exams/</b> trên GitHub, rồi bấm <b>Copy link gửi HS</b>. Mỗi đề sẽ tự tách riêng 1 sheet điểm trên Google Sheets và khóa 1 lần làm bài theo SĐT!
+            Chỉ cần upload file đề <code>.txt</code> (copy từ Word) hoặc <code>.json</code> vào thư mục <b>exams/</b> trên GitHub, rồi bấm <b>Copy link gửi HS</b>. Mỗi đề sẽ tự tách riêng 1 sheet điểm trên Google Sheets và khóa 1 lần làm bài theo Họ tên &amp; Lớp (chỉ thi lại khi GV duyệt)!
           </p>
           <div id="githubExamsList" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
         </div>
@@ -558,6 +643,9 @@
           <button id="retryDriveUploadBtn" type="button" class="hidden px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white hover:bg-blue-700">
             ☁️ Thử gửi lại lên Google Drive
           </button>
+          <button id="resultRequestRetakeBtn" type="button" class="hidden px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold border border-indigo-300 bg-indigo-50 text-indigo-700 hover:bg-indigo-100">
+            🎫 Xin duyệt thi lại
+          </button>
           <button id="adminUnlockResultsBtn" type="button" class="hidden px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold brand-btn-primary shadow-xs">
             🔒 Giáo viên xem điểm &amp; lời giải
           </button>
@@ -592,8 +680,8 @@
             ☁️ Cập nhật điểm tự luận lên Google Drive
           </button>
         </div>
-        <button id="openAdminPanelFromResultBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-teal-300 bg-teal-50 text-teal-800 hover:bg-teal-100">
-          ⚙️ Cài đặt Google Drive &amp; SĐT
+        <button id="openAdminPanelFromResultBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-300 bg-sky-50 text-sky-800 hover:bg-sky-100">
+          ⚙️ Quản lý &amp; Duyệt thi lại
         </button>
       </div>
     </div>
@@ -689,7 +777,7 @@
     <div class="bg-white rounded-xl max-w-md w-full shadow-xl border border-slate-200 p-5 space-y-4">
       <div class="space-y-1">
         <h3 id="submitModalTitle" class="text-lg font-bold text-slate-900">Xác nhận nộp bài?</h3>
-        <p class="text-sm text-slate-600">Sau khi nộp bài, bài làm sẽ bị <b>khóa vĩnh viễn</b>, <b>không thể xem lại đề hay bài làm</b> và được tự động gửi về Google Drive của giáo viên. Bạn không thể làm lại bằng số điện thoại này.</p>
+        <p class="text-sm text-slate-600">Sau khi nộp bài, bài làm sẽ bị <b>khóa vĩnh viễn</b>, <b>không thể xem lại đề hay bài làm</b> và được tự động gửi về Google Drive của giáo viên. Nếu cần thi lại phải được giáo viên duyệt.</p>
       </div>
       <div id="submitStats" class="grid grid-cols-3 gap-2 text-center"></div>
       <div class="flex justify-end gap-2 pt-2">
@@ -1162,8 +1250,87 @@
       return s;
     }
 
-    function isValidVietnamPhone(phone) {
-      return /^0(3|5|7|8|9)\d{8}$/.test(normalizePhone(phone));
+    function normalizeVietnameseKey(str) {
+      return String(str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/Đ/g, "D")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "")
+        .trim();
+    }
+
+    function buildStudentKey(name, cls) {
+      const n = normalizeVietnameseKey(name);
+      const c = normalizeVietnameseKey(cls);
+      return n ? (c ? `${n}_${c}` : n) : "";
+    }
+
+    function makeStudentNumericId(name, cls, attemptNumber) {
+      const key = buildStudentKey(name, cls);
+      if (!key) return "";
+      const att = Math.max(1, Number(attemptNumber) || 1);
+      const h1 = parseInt(hashPin("SID::" + key), 16) >>> 0;
+      const base8 = String(h1 % 100000000).padStart(8, "0");
+      return "9" + base8 + String(att).padStart(2, "0");
+    }
+
+    function generateRetakeCode(examId, name, cls, targetAttempt) {
+      const att = Math.max(2, Number(targetAttempt) || 2);
+      const base = `RETAKE::${APP_CONFIG.adminPinHash}::${examId}::${buildStudentKey(name, cls)}::L${att}`;
+      const n1 = parseInt(hashPin(base), 16) >>> 0;
+      const n2 = parseInt(hashPin(base + "::SALT2"), 16) >>> 0;
+      const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "";
+      let v = n1;
+      for (let i = 0; i < 3; i++) { code += alphabet[v % alphabet.length]; v = Math.floor(v / alphabet.length); }
+      v = n2;
+      for (let i = 0; i < 3; i++) { code += alphabet[v % alphabet.length]; v = Math.floor(v / alphabet.length); }
+      return code;
+    }
+
+    function getRetakeStoreKey() {
+      return "exam_retakes_" + activeExamId + "_v2";
+    }
+
+    function readApprovedRetakes() {
+      try {
+        const raw = localStorage.getItem(getRetakeStoreKey());
+        const obj = raw ? JSON.parse(raw) : {};
+        return obj && typeof obj === "object" ? obj : {};
+      } catch (e) { return {}; }
+    }
+
+    function saveApprovedRetake(name, cls, attemptNum, note) {
+      const key = buildStudentKey(name, cls);
+      if (!key) return;
+      const all = readApprovedRetakes();
+      all[key] = {
+        name: String(name || "").trim(),
+        className: String(cls || "").trim().toUpperCase(),
+        attemptNumber: Math.max(2, Number(attemptNum) || 2),
+        note: note || "GV duyệt thi lại",
+        approvedAt: new Date().toLocaleString("vi-VN")
+      };
+      try { localStorage.setItem(getRetakeStoreKey(), JSON.stringify(all)); } catch (e) {}
+    }
+
+    function getApprovedRetake(name, cls) {
+      const key = buildStudentKey(name, cls);
+      if (!key) return null;
+      const all = readApprovedRetakes();
+      return all[key] || null;
+    }
+
+    function clearApprovedRetake(name, cls) {
+      const key = buildStudentKey(name, cls);
+      if (!key) return;
+      const all = readApprovedRetakes();
+      if (all[key]) {
+        delete all[key];
+        try { localStorage.setItem(getRetakeStoreKey(), JSON.stringify(all)); } catch (e) {}
+      }
     }
 
     function deepClone(obj) {
@@ -1190,6 +1357,8 @@
         candidateName: "",
         candidateClass: "",
         candidatePhone: "",
+        attemptNumber: 1,
+        retakeApprovalNote: "",
         isAdminSession: false,
         violations: 0,
         kickedOut: false,
@@ -1216,8 +1385,9 @@
       startExamTitleBox: document.getElementById("startExamTitleBox"),
       candidateNameInput: document.getElementById("candidateNameInput"),
       candidateClassInput: document.getElementById("candidateClassInput"),
-      candidatePhoneInput: document.getElementById("candidatePhoneInput"),
+      startRetakeApprovedBox: document.getElementById("startRetakeApprovedBox"),
       startAttemptError: document.getElementById("startAttemptError"),
+      startOpenRetakeBtn: document.getElementById("startOpenRetakeBtn"),
       startExamBtn: document.getElementById("startExamBtn"),
       startAdminLinkBtn: document.getElementById("startAdminLinkBtn"),
       footerAdminBtn: document.getElementById("footerAdminBtn"),
@@ -1277,7 +1447,16 @@
       ackWarningBtn: document.getElementById("ackWarningBtn"),
       kickedModal: document.getElementById("kickedModal"),
       kickedReasonText: document.getElementById("kickedReasonText"),
+      kickedRequestRetakeBtn: document.getElementById("kickedRequestRetakeBtn"),
       kickedCloseBtn: document.getElementById("kickedCloseBtn"),
+      retakeApprovalModal: document.getElementById("retakeApprovalModal"),
+      closeRetakeModalBtn: document.getElementById("closeRetakeModalBtn"),
+      retakeStudentSummary: document.getElementById("retakeStudentSummary"),
+      retakeCodeInput: document.getElementById("retakeCodeInput"),
+      verifyRetakeCodeBtn: document.getElementById("verifyRetakeCodeBtn"),
+      retakeTeacherPinInput: document.getElementById("retakeTeacherPinInput"),
+      approveRetakeByPinBtn: document.getElementById("approveRetakeByPinBtn"),
+      retakeModalMsg: document.getElementById("retakeModalMsg"),
       pinModal: document.getElementById("pinModal"),
       pinModalTitle: document.getElementById("pinModalTitle"),
       pinModalDesc: document.getElementById("pinModalDesc"),
@@ -1293,6 +1472,17 @@
       adminWebhookStatus: document.getElementById("adminWebhookStatus"),
       adminAttemptCount: document.getElementById("adminAttemptCount"),
       adminAttemptList: document.getElementById("adminAttemptList"),
+      adminRetakeExamSelect: document.getElementById("adminRetakeExamSelect"),
+      adminRetakeNameInput: document.getElementById("adminRetakeNameInput"),
+      adminRetakeClassInput: document.getElementById("adminRetakeClassInput"),
+      adminRetakeAttemptSelect: document.getElementById("adminRetakeAttemptSelect"),
+      adminGenRetakeCodeBtn: document.getElementById("adminGenRetakeCodeBtn"),
+      adminApproveDirectRetakeBtn: document.getElementById("adminApproveDirectRetakeBtn"),
+      adminRetakeResultBox: document.getElementById("adminRetakeResultBox"),
+      adminRetakeCodeDisplay: document.getElementById("adminRetakeCodeDisplay"),
+      adminCopyRetakeMsgBtn: document.getElementById("adminCopyRetakeMsgBtn"),
+      adminRetakeMsgPreview: document.getElementById("adminRetakeMsgPreview"),
+      resultRequestRetakeBtn: document.getElementById("resultRequestRetakeBtn"),
       adminCurrentExamInfo: document.getElementById("adminCurrentExamInfo"),
       adminOpenImportBtn: document.getElementById("adminOpenImportBtn"),
       adminExportHtmlBtn: document.getElementById("adminExportHtmlBtn"),
@@ -1406,11 +1596,14 @@
       try { localStorage.setItem(getAttemptsKey(), JSON.stringify(obj)); } catch (e) {}
     }
 
-    function recordCompletedPhone(phone, info) {
-      const key = normalizePhone(phone);
+    function recordCompletedStudent(name, cls, attemptNum, info) {
+      const key = buildStudentKey(name, cls);
       if (!key) return;
       const all = readAttempts();
-      all[key] = info;
+      all[key] = Object.assign({}, info, {
+        studentKey: key,
+        attemptNumber: Math.max(1, Number(attemptNum) || 1)
+      });
       writeAttempts(all);
     }
 
@@ -1628,7 +1821,14 @@
         soCauDung: `${sb.perfectCount}/${exam.questions.length}`,
         thoiGianLam: formatTime(usedSec),
         viPham: state.violations || 0,
-        trangThai: state.kickedOut ? `Out màn hình lúc ${state.kickTime} (${state.kickReason || "Rời màn hình thi"})` : "Đã nộp bài",
+        trangThai: (() => {
+          const attTag = (state.attemptNumber || 1) > 1
+            ? ` (Thi lại lần ${state.attemptNumber}${state.retakeApprovalNote ? " — " + state.retakeApprovalNote : " — GV đã duyệt"})`
+            : "";
+          return state.kickedOut
+            ? `Out màn hình lúc ${state.kickTime} (${state.kickReason || "Rời màn hình thi"})${attTag}`
+            : `Đã nộp bài${attTag}`;
+        })(),
         nhatKyViPham: logs.map((l) => `[${l.time}] ${l.reason}`).join("; "),
         tomTatTuLuan: essaySummaries,
         chiTiet
@@ -1753,7 +1953,7 @@
         }
       } else if (status === "duplicate") {
         els.driveSyncBox.classList.add("bg-amber-50", "border-amber-200", "text-amber-800");
-        els.driveSyncText.textContent = "ℹ️ Số điện thoại này đã có bài nộp trên Google Drive của giáo viên.";
+        els.driveSyncText.textContent = "ℹ️ Thí sinh này đã có bài nộp cho lần thi này trên Google Drive của giáo viên.";
       } else if (status === "unconfigured") {
         els.driveSyncBox.classList.add("bg-amber-50", "border-amber-200", "text-amber-900");
         els.driveSyncText.textContent = "⚠️ Bài làm đã lưu trên thiết bị. Giáo viên chưa gắn link Google Apps Script (driveWebhookUrl) để tự động đẩy về Google Drive.";
@@ -1849,7 +2049,8 @@
 
       if (state.examStarted || state.submitted) {
         const clsStr = state.candidateClass ? ` • ${state.candidateClass}` : "";
-        els.candidateBadge.textContent = `${state.candidateName}${clsStr} • ${state.candidatePhone}`;
+        const attStr = (state.attemptNumber || 1) > 1 ? ` • Lần ${state.attemptNumber}` : "";
+        els.candidateBadge.textContent = `${state.candidateName}${clsStr}${attStr}`;
       } else {
         els.candidateBadge.textContent = `${exam.questions.length} câu • ${exam.durationMinutes} phút`;
       }
@@ -2223,13 +2424,15 @@
 
       if (!canViewResults()) {
         const answeredCount = exam.questions.filter(isQuestionAnswered).length;
+        const attTxt = (state.attemptNumber || 1) > 1 ? ` (Lần ${state.attemptNumber})` : "";
         els.resultHeadline.textContent = state.kickedOut
           ? "⛔ Đã thoát khỏi bài thi do rời màn hình / vi phạm quy chế"
           : "✅ Đã hoàn thành và nộp bài thành công";
         els.resultSubline.textContent = state.kickedOut
-          ? `Thí sinh: ${state.candidateName}${state.candidateClass ? " (" + state.candidateClass + ")" : ""} — SĐT: ${state.candidatePhone}. Đã chốt kết quả (${answeredCount}/${exam.questions.length} câu đã làm) tại thời điểm rời màn hình (${state.kickTime || state.submittedAt}) và gửi về hệ thống giáo viên. Học sinh không thể xem lại đề thi hoặc bài làm.`
-          : `Thí sinh: ${state.candidateName}${state.candidateClass ? " (" + state.candidateClass + ")" : ""} — SĐT: ${state.candidatePhone}. Đã ghi nhận ${answeredCount}/${exam.questions.length} câu lúc ${state.submittedAt || ""}. Bài thi đã đóng hoàn toàn; học sinh không thể xem lại đề thi hoặc bài làm.`;
+          ? `Thí sinh: ${state.candidateName}${state.candidateClass ? " (" + state.candidateClass + ")" : ""}${attTxt}. Đã chốt kết quả (${answeredCount}/${exam.questions.length} câu đã làm) tại thời điểm rời màn hình (${state.kickTime || state.submittedAt}) và gửi về hệ thống giáo viên. Học sinh không thể xem lại đề thi hoặc bài làm.`
+          : `Thí sinh: ${state.candidateName}${state.candidateClass ? " (" + state.candidateClass + ")" : ""}${attTxt}. Đã ghi nhận ${answeredCount}/${exam.questions.length} câu lúc ${state.submittedAt || ""}. Bài thi đã đóng hoàn toàn; học sinh không thể xem lại đề thi hoặc bài làm.`;
         els.adminUnlockResultsBtn.classList.remove("hidden");
+        if (els.resultRequestRetakeBtn) els.resultRequestRetakeBtn.classList.remove("hidden");
         els.reviewModeAllBtn.classList.add("hidden");
         els.reviewModeWrongBtn.classList.add("hidden");
         els.sectionBreakdown.classList.add("hidden");
@@ -2246,6 +2449,7 @@
 
       // Admin View
       els.adminUnlockResultsBtn.classList.add("hidden");
+      if (els.resultRequestRetakeBtn) els.resultRequestRetakeBtn.classList.remove("hidden");
       els.reviewModeAllBtn.classList.remove("hidden");
       els.reviewModeWrongBtn.classList.remove("hidden");
       els.sectionBreakdown.classList.remove("hidden");
@@ -2255,8 +2459,9 @@
       const sb = computeScoreBreakdown();
       const pct = sb.totalMax > 0 ? Math.round((sb.diemTong / sb.totalMax) * 100) : 0;
       const usedSec = Math.max(0, (exam.durationMinutes || 45) * 60 - state.leftSec);
+      const attAdminTxt = (state.attemptNumber || 1) > 1 ? ` • Thi lại lần ${state.attemptNumber}` : "";
       els.resultHeadline.textContent = `Kết quả: ${sb.diemTong}/${sb.totalMax} điểm (${pct}%) — TN: ${sb.diemTN}đ • TL: ${sb.diemTL}đ`;
-      els.resultSubline.textContent = `${state.candidateName}${state.candidateClass ? " (" + state.candidateClass + ")" : ""} • SĐT: ${state.candidatePhone} • Đúng tuyệt đối ${sb.perfectCount}/${exam.questions.length} câu • Thời gian: ${formatTime(usedSec)}`;
+      els.resultSubline.textContent = `${state.candidateName}${state.candidateClass ? " (" + state.candidateClass + ")" : ""}${attAdminTxt} • Đúng tuyệt đối ${sb.perfectCount}/${exam.questions.length} câu • Thời gian: ${formatTime(usedSec)}`;
 
       const bySec = {};
       exam.sections.forEach((sec) => { bySec[sec.id] = { name: sec.name, earned: 0, max: 0 }; });
@@ -2353,10 +2558,10 @@
       els.submitModal.classList.add("hidden");
 
       const sb = computeScoreBreakdown();
-      recordCompletedPhone(state.candidatePhone, {
+      recordCompletedStudent(state.candidateName, state.candidateClass, state.attemptNumber || 1, {
         name: state.candidateName,
         className: state.candidateClass,
-        phone: normalizePhone(state.candidatePhone),
+        phone: state.candidatePhone,
         diemTN: sb.diemTN,
         diemTong: sb.diemTong,
         maxScore: sb.totalMax,
@@ -2364,6 +2569,7 @@
         kickedOut: Boolean(state.kickedOut),
         submittedAt: state.submittedAt
       });
+      clearApprovedRetake(state.candidateName, state.candidateClass);
 
       saveState();
       renderAll();
@@ -2377,73 +2583,93 @@
       } catch (e) {}
     }
 
-    // Login Flow (Strict Phone Validation + Local & Cloud 1-Attempt Lock)
+    // Login Flow (Name + Class Identity + Teacher Retake Approval Support)
     els.startExamBtn.addEventListener("click", async () => {
-      const nameVal = (els.candidateNameInput.value || "").trim();
-      const classVal = (els.candidateClassInput.value || "").trim().toUpperCase();
-      const rawPhone = (els.candidatePhoneInput.value || "").trim();
-      const phone = normalizePhone(rawPhone);
+      const nameVal = (els.candidateNameInput.value || "").trim().replace(/\s+/g, " ");
+      const classVal = (els.candidateClassInput.value || "").trim().toUpperCase().replace(/\s+/g, "");
 
-      const showErr = (msg) => {
+      const showErr = (msg, allowRetakeBtn) => {
         els.startAttemptError.textContent = msg;
         els.startAttemptError.classList.remove("hidden");
+        if (els.startOpenRetakeBtn) {
+          els.startOpenRetakeBtn.classList.toggle("hidden", !allowRetakeBtn);
+        }
       };
 
       if (nameVal.length < 3 || !/\s/.test(nameVal)) {
-        showErr("Vui lòng nhập đầy đủ Họ và tên (ít nhất 2 từ, ví dụ: Nguyễn Văn An).");
+        showErr("Vui lòng nhập đầy đủ Họ và tên (ít nhất 2 từ, ví dụ: Nguyễn Văn An).", false);
         els.candidateNameInput.focus();
         return;
       }
-      if (!isValidVietnamPhone(phone)) {
-        showErr("Số điện thoại không hợp lệ. Vui lòng nhập đúng 10 chữ số (bắt đầu bằng 03, 05, 07, 08 hoặc 09).");
-        els.candidatePhoneInput.focus();
+      if (classVal.length < 2) {
+        showErr("Vui lòng nhập đúng tên Lớp của bạn (ví dụ: 11A1).", false);
+        els.candidateClassInput.focus();
         return;
       }
 
       // 0. Kiểm tra chế độ màn hình nổi / chia đôi màn hình trước khi cho vào thi
       const preScreenErr = detectFloatingOrSplitScreen(true);
       if (preScreenErr) {
-        showErr(`⚠️ ${preScreenErr}. Vui lòng đóng màn hình nổi / bong bóng chat và mở trình duyệt toàn màn hình trước khi bắt đầu làm bài!`);
+        showErr(`⚠️ ${preScreenErr}. Vui lòng đóng màn hình nổi / bong bóng chat và mở trình duyệt toàn màn hình trước khi bắt đầu làm bài!`, false);
         return;
       }
 
-      // 1. Check local device lock
+      const sKey = buildStudentKey(nameVal, classVal);
       const localAttempts = readAttempts();
-      if (localAttempts[phone]) {
-        const rec = localAttempts[phone];
-        showErr(`Số điện thoại ${phone} (${rec.name || "Thí sinh"}) đã hoàn thành bài thi lúc ${rec.submittedAt || "trước đó"}. Mỗi thí sinh chỉ được làm bài 1 lần duy nhất!`);
+      const prevLocal = localAttempts[sKey];
+      const approved = getApprovedRetake(nameVal, classVal);
+      let attemptNumber = approved ? approved.attemptNumber : 1;
+      let approvalNote = approved ? approved.note : "";
+
+      // 1. Kiểm tra khóa cục bộ trên máy này (trừ khi đã có lượt thi lại cao hơn được GV duyệt)
+      if (prevLocal && attemptNumber <= (Number(prevLocal.attemptNumber) || 1)) {
+        showErr(
+          `Thí sinh ${prevLocal.name || nameVal} (${prevLocal.className || classVal}) đã hoàn thành bài thi (Lần ${prevLocal.attemptNumber || 1}) lúc ${prevLocal.submittedAt || "trước đó"}. Mỗi thí sinh chỉ được làm bài 1 lần — nếu cần thi lại, hãy xin Giáo viên duyệt thi lại!`,
+          true
+        );
         return;
       }
 
-      // 2. Check Google Drive / Sheets cloud lock across all devices
+      const studentNumericId = makeStudentNumericId(nameVal, classVal, attemptNumber);
+
+      // 2. Kiểm tra trên Google Sheets (chống thi lại chéo thiết bị cho cùng lần thi)
       els.startAttemptError.classList.add("hidden");
+      if (els.startOpenRetakeBtn) els.startOpenRetakeBtn.classList.add("hidden");
       els.startExamBtn.disabled = true;
-      els.startExamBtn.textContent = "⏳ Đang kiểm tra số điện thoại...";
-      const cloudRes = await checkCloudPhoneAttempt(phone);
+      els.startExamBtn.textContent = "⏳ Đang kiểm tra thông tin thí sinh...";
+      const cloudRes = await checkCloudPhoneAttempt(studentNumericId);
       els.startExamBtn.disabled = false;
       els.startExamBtn.textContent = "Bắt đầu làm bài →";
 
       if (cloudRes.alreadySubmitted) {
-        recordCompletedPhone(phone, {
+        recordCompletedStudent(nameVal, classVal, attemptNumber, {
           name: cloudRes.hoTen || nameVal,
-          phone,
+          className: classVal,
+          phone: studentNumericId,
           submittedAt: cloudRes.submittedAt || "đã ghi nhận trên hệ thống",
           kickedOut: false
         });
-        showErr(`Số điện thoại ${phone}${cloudRes.hoTen ? " (" + cloudRes.hoTen + ")" : ""} đã nộp bài trên hệ thống lúc ${cloudRes.submittedAt || "trước đó"}. Mỗi thí sinh chỉ được làm bài 1 lần duy nhất!`);
+        if (approved) clearApprovedRetake(nameVal, classVal);
+        showErr(
+          `Thí sinh ${nameVal} (${classVal}) đã có bài nộp cho Lần ${attemptNumber} trên hệ thống lúc ${cloudRes.submittedAt || "trước đó"}. Để thi lại, vui lòng nhập Mã duyệt thi lại mới do Giáo viên cấp!`,
+          true
+        );
         return;
       }
 
       // Start exam
       state.candidateName = nameVal;
       state.candidateClass = classVal;
-      state.candidatePhone = phone;
+      state.candidatePhone = studentNumericId;
+      state.attemptNumber = attemptNumber;
+      state.retakeApprovalNote = approvalNote;
       state.examStarted = true;
       state.kickedOut = false;
+      if (els.startRetakeApprovedBox) els.startRetakeApprovedBox.classList.add("hidden");
       saveState();
       renderAll();
       startTimer();
-      showToast("Đã vào phòng thi — Không rời màn hình hoặc mở màn hình nổi!");
+      showToast(attemptNumber > 1 ? `Đã vào phòng thi (Thi lại lần ${attemptNumber}) — Không rời màn hình!` : "Đã vào phòng thi — Không rời màn hình hoặc mở màn hình nổi!");
 
       // Yêu cầu toàn màn hình (hỗ trợ cả PC và Android Chrome) để chống màn hình nổi
       examEnteredFullscreen = false;
@@ -2579,6 +2805,7 @@
         !els.submitModal.classList.contains("hidden") ||
         !els.warningModal.classList.contains("hidden") ||
         !els.kickedModal.classList.contains("hidden") ||
+        !els.retakeApprovalModal.classList.contains("hidden") ||
         !els.pinModal.classList.contains("hidden") ||
         !els.adminModal.classList.contains("hidden") ||
         !els.importModal.classList.contains("hidden")
@@ -2588,6 +2815,7 @@
     function isAdminOrSystemModalOpen() {
       return (
         !els.kickedModal.classList.contains("hidden") ||
+        !els.retakeApprovalModal.classList.contains("hidden") ||
         !els.pinModal.classList.contains("hidden") ||
         !els.adminModal.classList.contains("hidden") ||
         !els.importModal.classList.contains("hidden")
@@ -2610,10 +2838,10 @@
 
       const sb = computeScoreBreakdown();
       const answeredCount = exam.questions.filter(isQuestionAnswered).length;
-      recordCompletedPhone(state.candidatePhone, {
+      recordCompletedStudent(state.candidateName, state.candidateClass, state.attemptNumber || 1, {
         name: state.candidateName,
         className: state.candidateClass,
-        phone: normalizePhone(state.candidatePhone),
+        phone: state.candidatePhone,
         diemTN: sb.diemTN,
         diemTong: sb.diemTong,
         maxScore: sb.totalMax,
@@ -2621,10 +2849,11 @@
         kickedOut: true,
         submittedAt: state.submittedAt
       });
+      clearApprovedRetake(state.candidateName, state.candidateClass);
 
       saveState();
       renderAll();
-      els.kickedReasonText.textContent = `Thí sinh ${state.candidateName} (SĐT: ${state.candidatePhone}) đã bị thoát khỏi bài thi lúc ${nowStr} do: ${reason}. Đã chốt kết quả ${answeredCount}/${exam.questions.length} câu đã làm tính đến thời điểm rời màn hình.`;
+      els.kickedReasonText.textContent = `Thí sinh ${state.candidateName}${state.candidateClass ? " (" + state.candidateClass + ")" : ""} đã bị thoát khỏi bài thi lúc ${nowStr} do: ${reason}. Đã chốt kết quả ${answeredCount}/${exam.questions.length} câu đã làm tính đến thời điểm rời màn hình.`;
       els.warningModal.classList.add("hidden");
       els.kickedModal.classList.remove("hidden");
       sendSubmissionToGoogleDrive(false, Boolean(useBeacon));
@@ -2966,10 +3195,182 @@
     els.adminUnlockResultsBtn.addEventListener("click", () => requireTeacherPin("viewResults"));
     els.openAdminPanelFromResultBtn.addEventListener("click", () => requireTeacherPin("openAdminModal"));
 
+    let retakeTargetContext = { name: "", className: "", nextAttempt: 2 };
+
+    function openRetakeApprovalModal(prefillName, prefillClass) {
+      const name = String(prefillName || state.candidateName || els.candidateNameInput.value || "").trim().replace(/\s+/g, " ");
+      const cls = String(prefillClass || state.candidateClass || els.candidateClassInput.value || "").trim().toUpperCase().replace(/\s+/g, "");
+      const sKey = buildStudentKey(name, cls);
+      const localRec = sKey ? readAttempts()[sKey] : null;
+      const curAtt = Math.max(
+        Number(state.submitted && buildStudentKey(state.candidateName, state.candidateClass) === sKey ? (state.attemptNumber || 1) : 0),
+        Number(localRec ? (localRec.attemptNumber || 1) : 0),
+        1
+      );
+      retakeTargetContext = { name, className: cls, nextAttempt: curAtt + 1 };
+
+      els.retakeStudentSummary.textContent = name
+        ? `${name}${cls ? " — Lớp " + cls : ""} (Lần thi tiếp theo: Lần ${retakeTargetContext.nextAttempt})`
+        : "Chưa có thông tin thí sinh — hãy nhập Họ tên và Lớp ở màn hình đăng nhập trước.";
+      els.retakeCodeInput.value = "";
+      els.retakeTeacherPinInput.value = "";
+      els.retakeModalMsg.classList.add("hidden");
+      els.kickedModal.classList.add("hidden");
+      els.retakeApprovalModal.classList.remove("hidden");
+      setTimeout(() => els.retakeCodeInput.focus(), 60);
+    }
+
+    function applyApprovedRetakeForStudent(name, cls, attemptNum, note) {
+      const cleanName = String(name || "").trim().replace(/\s+/g, " ");
+      const cleanCls = String(cls || "").trim().toUpperCase().replace(/\s+/g, "");
+      const att = Math.max(2, Number(attemptNum) || 2);
+      saveApprovedRetake(cleanName, cleanCls, att, note || "GV duyệt thi lại");
+
+      // Nếu đúng thí sinh đang khóa trên màn hình hiện tại -> đưa về cổng đăng nhập sẵn sàng thi lại
+      state = createInitialState(exam);
+      state.candidateName = cleanName;
+      state.candidateClass = cleanCls;
+      state.attemptNumber = att;
+      state.retakeApprovalNote = note || "GV duyệt thi lại";
+      saveState();
+
+      els.candidateNameInput.value = cleanName;
+      els.candidateClassInput.value = cleanCls;
+      els.startAttemptError.classList.add("hidden");
+      if (els.startOpenRetakeBtn) els.startOpenRetakeBtn.classList.add("hidden");
+      if (els.startRetakeApprovedBox) {
+        els.startRetakeApprovedBox.textContent = `✅ Giáo viên đã duyệt cho thí sinh ${cleanName} (${cleanCls}) thi lại (Lần ${att})! Hãy đóng mọi màn hình nổi và bấm "Bắt đầu làm bài →".`;
+        els.startRetakeApprovedBox.classList.remove("hidden");
+      }
+      els.retakeApprovalModal.classList.add("hidden");
+      els.kickedModal.classList.add("hidden");
+      renderAll();
+      showToast(`✅ Đã duyệt thi lại Lần ${att} cho ${cleanName} (${cleanCls})!`);
+    }
+
+    if (els.startOpenRetakeBtn) els.startOpenRetakeBtn.addEventListener("click", () => openRetakeApprovalModal(els.candidateNameInput.value, els.candidateClassInput.value));
+    if (els.kickedRequestRetakeBtn) els.kickedRequestRetakeBtn.addEventListener("click", () => openRetakeApprovalModal(state.candidateName, state.candidateClass));
+    if (els.resultRequestRetakeBtn) els.resultRequestRetakeBtn.addEventListener("click", () => openRetakeApprovalModal(state.candidateName, state.candidateClass));
+    if (els.closeRetakeModalBtn) els.closeRetakeModalBtn.addEventListener("click", () => els.retakeApprovalModal.classList.add("hidden"));
+
+    function showRetakeModalMsg(msg, isError) {
+      els.retakeModalMsg.textContent = msg;
+      els.retakeModalMsg.className = `p-2.5 rounded-lg text-xs font-semibold ${isError ? "bg-rose-50 border border-rose-200 text-rose-700" : "bg-emerald-50 border border-emerald-200 text-emerald-700"}`;
+      els.retakeModalMsg.classList.remove("hidden");
+    }
+
+    if (els.verifyRetakeCodeBtn) {
+      els.verifyRetakeCodeBtn.addEventListener("click", async () => {
+        const { name, className } = retakeTargetContext;
+        if (!name || !className) {
+          showRetakeModalMsg("Vui lòng nhập đầy đủ Họ tên và Lớp ở màn hình đăng nhập trước.", true);
+          return;
+        }
+        const entered = String(els.retakeCodeInput.value || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+        if (entered.length < 6) {
+          showRetakeModalMsg("Mã duyệt thi lại phải gồm đủ 6 ký tự do giáo viên cấp.", true);
+          return;
+        }
+        let matchedAttempt = 0;
+        for (let att = 2; att <= 10; att++) {
+          if (generateRetakeCode(activeExamId, name, className, att) === entered) {
+            matchedAttempt = att;
+            break;
+          }
+        }
+        if (!matchedAttempt) {
+          showRetakeModalMsg("❌ Mã duyệt không đúng hoặc không khớp với Họ tên, Lớp và Đề thi này.", true);
+          return;
+        }
+        const sKey = buildStudentKey(name, className);
+        const localRec = readAttempts()[sKey];
+        if (localRec && matchedAttempt <= (Number(localRec.attemptNumber) || 1)) {
+          showRetakeModalMsg(`❌ Mã duyệt này thuộc Lần ${matchedAttempt} đã sử dụng rồi. Hãy xin giáo viên cấp mã cho Lần ${(Number(localRec.attemptNumber) || 1) + 1}.`, true);
+          return;
+        }
+        els.verifyRetakeCodeBtn.disabled = true;
+        els.verifyRetakeCodeBtn.textContent = "⏳ Kiểm tra...";
+        const cloudCheck = await checkCloudPhoneAttempt(makeStudentNumericId(name, className, matchedAttempt));
+        els.verifyRetakeCodeBtn.disabled = false;
+        els.verifyRetakeCodeBtn.textContent = "Xác nhận mã";
+        if (cloudCheck.alreadySubmitted) {
+          showRetakeModalMsg(`❌ Mã duyệt Lần ${matchedAttempt} này đã được dùng để nộp bài trên hệ thống rồi!`, true);
+          return;
+        }
+        applyApprovedRetakeForStudent(name, className, matchedAttempt, `Mã duyệt ${entered}`);
+      });
+    }
+
+    if (els.approveRetakeByPinBtn) {
+      els.approveRetakeByPinBtn.addEventListener("click", async () => {
+        const { name, className, nextAttempt } = retakeTargetContext;
+        if (!name || !className) {
+          showRetakeModalMsg("Thiếu Họ tên hoặc Lớp của thí sinh.", true);
+          return;
+        }
+        const pin = (els.retakeTeacherPinInput.value || "").trim();
+        if (hashPin(pin) !== APP_CONFIG.adminPinHash) {
+          showRetakeModalMsg("❌ Mã PIN giáo viên không đúng.", true);
+          return;
+        }
+        // Tự tìm lần thi tiếp theo chưa nộp trên cloud
+        let targetAtt = Math.max(2, nextAttempt || 2);
+        els.approveRetakeByPinBtn.disabled = true;
+        els.approveRetakeByPinBtn.textContent = "⏳ Đang duyệt...";
+        for (let k = 0; k < 5; k++) {
+          const check = await checkCloudPhoneAttempt(makeStudentNumericId(name, className, targetAtt));
+          if (!check.alreadySubmitted) break;
+          targetAtt++;
+        }
+        els.approveRetakeByPinBtn.disabled = false;
+        els.approveRetakeByPinBtn.textContent = "🔓 Duyệt ngay";
+        applyApprovedRetakeForStudent(name, className, targetAtt, "GV duyệt trực tiếp");
+      });
+    }
+
+    let lastGeneratedRetakeMessage = "";
+
+    async function populateAdminRetakeExamSelect() {
+      if (!els.adminRetakeExamSelect) return;
+      const seen = new Set();
+      const opts = [];
+      const addOpt = (id, label) => {
+        if (!id || seen.has(id)) return;
+        seen.add(id);
+        opts.push({ id, label });
+      };
+      addOpt(activeExamId, `[Đề đang mở] ${exam.title} (${activeExamId})`);
+      try {
+        const apiUrl = `https://api.github.com/repos/${APP_CONFIG.githubOwner}/${APP_CONFIG.githubRepo}/contents/exams`;
+        const resp = await fetch(apiUrl, { cache: "no-store" });
+        if (resp.ok) {
+          const files = await resp.json();
+          if (Array.isArray(files)) {
+            files
+              .filter((f) => f.type === "file" && /\.(json|txt|md)$/i.test(f.name) && f.name.toLowerCase() !== "manifest.json")
+              .forEach((f) => {
+                const slug = f.name.replace(/\.(json|txt|md)$/i, "");
+                const exId = (APP_CONFIG.examId.split("_")[0] + "_" + slug).slice(0, 38);
+                addOpt(exId, `${f.name} (${exId})`);
+              });
+          }
+        }
+      } catch (e) {}
+      els.adminRetakeExamSelect.innerHTML = opts.map((o) => `<option value="${esc(o.id)}">${esc(o.label)}</option>`).join("");
+      els.adminRetakeExamSelect.value = activeExamId;
+    }
+
     function renderAdminModal() {
       if (els.adminCurrentExamInfo) {
         els.adminCurrentExamInfo.textContent = `${exam.questions.length} câu • ${exam.durationMinutes} phút`;
       }
+      populateAdminRetakeExamSelect();
+      if (state.candidateName && !els.adminRetakeNameInput.value) {
+        els.adminRetakeNameInput.value = state.candidateName;
+        els.adminRetakeClassInput.value = state.candidateClass || "";
+        els.adminRetakeAttemptSelect.value = String(Math.min(5, (state.attemptNumber || 1) + 1));
+      }
+
       const curUrl = getDriveWebhookUrl();
       els.adminWebhookInput.value = curUrl;
       els.adminWebhookStatus.textContent = APP_CONFIG.driveWebhookUrl
@@ -2984,17 +3385,63 @@
       } else {
         els.adminAttemptList.innerHTML = keys.map((k) => {
           const rec = attempts[k];
+          const curAtt = Number(rec.attemptNumber) || 1;
+          const nextAtt = curAtt + 1;
           return `
-            <div class="p-2.5 rounded-lg bg-white border border-slate-200 flex items-center justify-between gap-2">
-              <div>
-                <div class="font-bold text-slate-900">${esc(rec.name || "Thí sinh")} ${rec.className ? "(" + esc(rec.className) + ")" : ""} — <span class="font-mono text-[#0f766e]">${esc(rec.phone || k)}</span></div>
+            <div class="p-2.5 rounded-lg bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-bold text-slate-900">${esc(rec.name || "Thí sinh")} ${rec.className ? "(" + esc(rec.className) + ")" : ""} <span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 font-semibold text-[10px]">Lần ${curAtt}</span></div>
                 <div class="text-slate-500">Nộp lúc: ${esc(rec.submittedAt || "")} • Điểm TN: <b>${rec.diemTN ?? rec.diemTong ?? "—"}</b> • Vi phạm: ${rec.violations || 0}</div>
               </div>
-              <button type="button" data-unlock-phone="${esc(k)}" class="px-2.5 py-1 rounded-md border border-rose-300 bg-rose-50 text-rose-700 font-semibold hover:bg-rose-100 shrink-0">Gỡ khóa máy này</button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-approve-retake="${esc(k)}" data-next-att="${nextAtt}" class="px-2.5 py-1 rounded-md bg-emerald-600 text-white font-semibold hover:bg-emerald-700">✅ Duyệt lần ${nextAtt}</button>
+                <button type="button" data-gen-code="${esc(k)}" data-next-att="${nextAtt}" class="px-2.5 py-1 rounded-md border border-indigo-300 bg-indigo-50 text-indigo-700 font-semibold hover:bg-indigo-100">🎫 Lấy mã</button>
+              </div>
             </div>
           `;
         }).join("");
       }
+    }
+
+    if (els.adminGenRetakeCodeBtn) {
+      els.adminGenRetakeCodeBtn.addEventListener("click", () => {
+        const name = (els.adminRetakeNameInput.value || "").trim().replace(/\s+/g, " ");
+        const cls = (els.adminRetakeClassInput.value || "").trim().toUpperCase().replace(/\s+/g, "");
+        const att = Number(els.adminRetakeAttemptSelect.value) || 2;
+        const targetExamId = (els.adminRetakeExamSelect && els.adminRetakeExamSelect.value) || activeExamId;
+        if (name.length < 3 || cls.length < 2) {
+          showToast("Vui lòng nhập đầy đủ Họ tên và Lớp học sinh cần duyệt thi lại.");
+          return;
+        }
+        const code = generateRetakeCode(targetExamId, name, cls, att);
+        const examLabel = els.adminRetakeExamSelect && els.adminRetakeExamSelect.selectedOptions[0]
+          ? els.adminRetakeExamSelect.selectedOptions[0].textContent
+          : exam.title;
+        lastGeneratedRetakeMessage = `Thầy/Cô đã duyệt thi lại (Lần ${att}) cho học sinh ${name} (${cls}).\n• Đề thi: ${examLabel}\n• Mã duyệt thi lại (1 lần dùng): ${code}\nHướng dẫn: Nhập đúng Họ tên "${name}", Lớp "${cls}", bấm "Xin duyệt thi lại" và nhập mã ${code}.`;
+        els.adminRetakeCodeDisplay.textContent = code;
+        els.adminRetakeMsgPreview.textContent = lastGeneratedRetakeMessage;
+        els.adminRetakeResultBox.classList.remove("hidden");
+      });
+    }
+
+    if (els.adminCopyRetakeMsgBtn) {
+      els.adminCopyRetakeMsgBtn.addEventListener("click", () => {
+        if (lastGeneratedRetakeMessage) copyTextToClipboard(lastGeneratedRetakeMessage);
+      });
+    }
+
+    if (els.adminApproveDirectRetakeBtn) {
+      els.adminApproveDirectRetakeBtn.addEventListener("click", () => {
+        const name = (els.adminRetakeNameInput.value || "").trim().replace(/\s+/g, " ");
+        const cls = (els.adminRetakeClassInput.value || "").trim().toUpperCase().replace(/\s+/g, "");
+        const att = Number(els.adminRetakeAttemptSelect.value) || 2;
+        if (name.length < 3 || cls.length < 2) {
+          showToast("Vui lòng nhập đầy đủ Họ tên và Lớp học sinh cần duyệt.");
+          return;
+        }
+        els.adminModal.classList.add("hidden");
+        applyApprovedRetakeForStudent(name, cls, att, "GV duyệt trực tiếp");
+      });
     }
 
     function openAdminModal() {
@@ -3016,20 +3463,26 @@
     });
 
     els.adminAttemptList.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-unlock-phone]");
-      if (!btn) return;
-      const key = btn.dataset.unlockPhone;
+      const approveBtn = e.target.closest("[data-approve-retake]");
+      const codeBtn = e.target.closest("[data-gen-code]");
       const attempts = readAttempts();
-      delete attempts[key];
-      writeAttempts(attempts);
-      if (normalizePhone(state.candidatePhone) === key) {
-        state = createInitialState(exam);
-        state.isAdminSession = true;
-        saveState();
+      if (approveBtn) {
+        const key = approveBtn.dataset.approveRetake;
+        const nextAtt = Number(approveBtn.dataset.nextAtt) || 2;
+        const rec = attempts[key];
+        if (!rec) return;
+        els.adminModal.classList.add("hidden");
+        applyApprovedRetakeForStudent(rec.name, rec.className, nextAtt, "GV duyệt trực tiếp");
+      } else if (codeBtn) {
+        const key = codeBtn.dataset.genCode;
+        const nextAtt = Math.min(5, Number(codeBtn.dataset.nextAtt) || 2);
+        const rec = attempts[key];
+        if (!rec) return;
+        els.adminRetakeNameInput.value = rec.name || "";
+        els.adminRetakeClassInput.value = rec.className || "";
+        els.adminRetakeAttemptSelect.value = String(nextAtt);
+        els.adminGenRetakeCodeBtn.click();
       }
-      renderAdminModal();
-      renderAll();
-      showToast(`Đã gỡ khóa thiết bị cho SĐT ${key}.`);
     });
 
     els.reviewModeAllBtn.addEventListener("click", () => { state.reviewOnlyWrong = false; state.viewMode = "list"; renderAll(); });
@@ -3039,15 +3492,15 @@
       if (!state.isAdminSession) return;
       const sb = computeScoreBreakdown();
       const rows = [
-        ["Họ tên", "Lớp", "Số điện thoại", "Điểm TN", "Điểm TL", "Tổng điểm", "Vi phạm", "Thời điểm nộp"],
-        [state.candidateName, state.candidateClass, state.candidatePhone, sb.diemTN, sb.diemTL, sb.diemTong, state.violations || 0, state.submittedAt]
+        ["Họ tên", "Lớp", "Lần thi", "Điểm TN", "Điểm TL", "Tổng điểm", "Vi phạm", "Thời điểm nộp"],
+        [state.candidateName, state.candidateClass, state.attemptNumber || 1, sb.diemTN, sb.diemTL, sb.diemTong, state.violations || 0, state.submittedAt]
       ];
       const csv = "\uFEFF" + rows.map((r) => r.map((c) => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `diem_${activeExamId}_${normalizePhone(state.candidatePhone) || "thisinh"}.csv`;
+      a.download = `diem_${activeExamId}_${buildStudentKey(state.candidateName, state.candidateClass) || "thisinh"}.csv`;
       document.body.appendChild(a); a.click(); a.remove();
       URL.revokeObjectURL(url);
       showToast("Đã xuất phiếu điểm CSV.");
