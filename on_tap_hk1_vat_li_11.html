@@ -2671,12 +2671,15 @@
       startTimer();
       showToast(attemptNumber > 1 ? `Đã vào phòng thi (Thi lại lần ${attemptNumber}) — Không rời màn hình!` : "Đã vào phòng thi — Không rời màn hình hoặc mở màn hình nổi!");
 
-      // Yêu cầu toàn màn hình (hỗ trợ cả PC và Android Chrome) để chống màn hình nổi
+      // Yêu cầu toàn màn hình trên PC (tránh Android tự thoát fullscreen khi bật bàn phím gõ bài)
       examEnteredFullscreen = false;
+      proctorGraceUntil = Date.now() + 2500;
+      lostFocusSince = 0;
       try {
-        if (document.documentElement.requestFullscreen) {
+        if (!isTouchDevice() && document.documentElement.requestFullscreen) {
           document.documentElement.requestFullscreen().then(() => {
             examEnteredFullscreen = Boolean(document.fullscreenElement);
+            resetExamScreenBaseline();
           }).catch(() => {});
         }
       } catch (e) {}
@@ -2684,25 +2687,56 @@
       startProctorMonitor();
     });
 
-    // Proctoring (Strict Exit-on-Leave + Anti-Floating-Window / Anti-Split-Screen for Mobile & PC)
+    // Proctoring (Accurate Exit-on-Leave + Anti-Floating-Window / Anti-Split-Screen without false triggers)
     let lastViolationTs = 0;
     let examEnteredFullscreen = false;
     let examBaseline = null;
     let proctorMonitorInterval = null;
     let resizeCheckTimer = null;
+    let proctorGraceUntil = 0;
+    let lastEditableBlurTs = 0;
+    let lostFocusSince = 0;
+    let badViewportSince = 0;
     const isTouchDevice = () => window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+
+    document.addEventListener("focusout", (e) => {
+      if (isEditableTarget(e.target)) {
+        lastEditableBlurTs = Date.now();
+      }
+    });
+
+    function isKeyboardTransitioning() {
+      return isEditableTarget(document.activeElement) || (Date.now() - lastEditableBlurTs < 1800);
+    }
+
+    function getLogicalScreenSize() {
+      const iw = window.innerWidth || 0;
+      const ih = window.innerHeight || 0;
+      const isLandscape = iw > ih;
+      let sw = isLandscape ? Math.max(screen.width || 0, screen.height || 0) : Math.min(screen.width || 0, screen.height || 0);
+      let sh = isLandscape ? Math.min(screen.width || 0, screen.height || 0) : Math.max(screen.width || 0, screen.height || 0);
+      const dpr = window.devicePixelRatio || 1;
+      // Một số WebView Android (Zalo, Mi Browser) trả screen.width theo pixel vật lý thay vì CSS px
+      if (dpr > 1.2 && iw > 0 && sw > 0 && Math.abs((sw / iw) - dpr) < 0.45) {
+        sw = Math.round(sw / dpr);
+        sh = Math.round(sh / dpr);
+      }
+      return { sw, sh, isLandscape };
+    }
 
     function resetExamScreenBaseline() {
       const capture = () => {
+        if (isKeyboardTransitioning()) return;
         examBaseline = {
           w: window.innerWidth,
           h: window.innerHeight,
           landscape: window.innerWidth > window.innerHeight,
-          readyAt: Date.now() + 900
+          readyAt: Date.now() + 1800
         };
       };
       capture();
-      setTimeout(capture, 700);
+      setTimeout(capture, 1000);
+      setTimeout(capture, 2000);
     }
 
     function detectFloatingOrSplitScreen(isPreCheck) {
@@ -2711,52 +2745,49 @@
         const ih = window.innerHeight || 0;
         const ow = window.outerWidth || iw;
         const oh = window.outerHeight || ih;
-        const isLandscape = iw > ih;
-        const sw = isLandscape ? Math.max(screen.width || 0, screen.height || 0) : Math.min(screen.width || 0, screen.height || 0);
-        const sh = isLandscape ? Math.min(screen.width || 0, screen.height || 0) : Math.max(screen.width || 0, screen.height || 0);
+        const { sw, sh, isLandscape } = getLogicalScreenSize();
         const availW = screen.availWidth || sw;
         const availH = screen.availHeight || sh;
-        const editableFocused = !isPreCheck && isEditableTarget(document.activeElement);
+        const kbActive = !isPreCheck && isKeyboardTransitioning();
 
         if (isTouchDevice()) {
-          // Chặn chia đôi màn hình ngang hoặc cửa sổ nổi (Pop-up / Floating Window)
-          if (sw > 0 && iw / sw < 0.84) {
-            return "Phát hiện cửa sổ thu nhỏ / chia đôi màn hình hoặc màn hình nổi";
+          // Trước khi vào thi: chỉ chặn khi cửa sổ thực sự quá nhỏ (chia đôi ngang hoặc cửa sổ nổi nhỏ)
+          if (isPreCheck) {
+            if (iw > 0 && iw < 270) {
+              return "Khung trình duyệt quá nhỏ (nghi vấn màn hình nổi / chia đôi màn hình)";
+            }
+            if (sw > 0 && iw / sw < 0.72) {
+              return "Phát hiện chia đôi màn hình ngang hoặc cửa sổ nổi (Pop-up/Floating)";
+            }
+            if (sh > 0 && ih / sh < 0.46) {
+              return "Phát hiện chia đôi màn hình dọc hoặc màn hình nổi";
+            }
+            return null;
           }
-          if (sw > 0 && ow > 0 && ow / sw < 0.85) {
-            return "Phát hiện chế độ màn hình nổi (Floating / Pop-up Window)";
-          }
-          // Chặn chia đôi màn hình dọc hoặc cửa sổ nổi khi không mở bàn phím ảo
-          if (!editableFocused && sh > 0 && ih / sh < 0.58) {
-            return "Phát hiện chia đôi màn hình dọc hoặc màn hình nổi";
-          }
-          if (!editableFocused && sh > 0 && oh > 0 && oh / sh < 0.65) {
-            return "Phát hiện chế độ màn hình nổi (Pop-up View / Split-Screen)";
-          }
-          // So sánh thay đổi kích thước đột ngột trong lúc đang thi
-          if (!isPreCheck && examBaseline && Date.now() > examBaseline.readyAt) {
-            const sameOrient = (iw > ih) === examBaseline.landscape;
+          // Trong khi đang thi: so sánh với kích thước chuẩn ban đầu để tránh báo nhầm trên trình duyệt Zalo / bàn phím ảo
+          if (examBaseline && Date.now() > examBaseline.readyAt) {
+            const sameOrient = isLandscape === examBaseline.landscape;
             if (sameOrient) {
-              if (examBaseline.w > 0 && iw < examBaseline.w * 0.84) {
-                return "Thu nhỏ chiều ngang trình duyệt (màn hình nổi / chia đôi màn hình)";
+              if (examBaseline.w > 0 && iw < examBaseline.w * 0.78) {
+                return "Thu nhỏ chiều ngang màn hình (chia đôi màn hình / màn hình nổi)";
               }
-              if (!editableFocused && examBaseline.h > 0 && ih < examBaseline.h * 0.72) {
-                return "Thu nhỏ khung hình thi bất thường (màn hình nổi / chia đôi màn hình)";
+              if (!kbActive && examBaseline.h > 0 && ih < examBaseline.h * 0.62) {
+                return "Thu nhỏ khung hình thi bất thường (chia đôi màn hình / màn hình nổi)";
               }
             }
           }
         } else {
-          // Trên máy tính PC: yêu cầu cửa sổ lớn (chặn cửa sổ nổi nhỏ / chia đôi cửa sổ)
+          // Trên máy tính PC
           if (isPreCheck && availW > 0 && availH > 0) {
-            if (ow < availW * 0.72 || oh < availH * 0.68) {
-              return "Cửa sổ trình duyệt đang quá nhỏ hoặc chia đôi màn hình";
+            if (ow < availW * 0.62 || oh < availH * 0.58) {
+              return "Cửa sổ trình duyệt trên máy tính đang quá nhỏ hoặc chia đôi màn hình";
             }
           }
           if (!isPreCheck && examBaseline && Date.now() > examBaseline.readyAt) {
-            if (examBaseline.w > 0 && iw < examBaseline.w * 0.82) {
+            if (examBaseline.w > 0 && iw < examBaseline.w * 0.78) {
               return "Thu nhỏ cửa sổ trình duyệt / chia đôi màn hình trên máy tính";
             }
-            if (examBaseline.h > 0 && ih < examBaseline.h * 0.75) {
+            if (examBaseline.h > 0 && ih < examBaseline.h * 0.70) {
               return "Thu nhỏ chiều cao cửa sổ trình duyệt khi đang thi";
             }
           }
@@ -2774,6 +2805,8 @@
         clearTimeout(resizeCheckTimer);
         resizeCheckTimer = null;
       }
+      lostFocusSince = 0;
+      badViewportSince = 0;
     }
 
     function startProctorMonitor() {
@@ -2784,20 +2817,38 @@
           return;
         }
         if (isAdminOrSystemModalOpen()) return;
-        // Bắt các ứng dụng màn hình nổi / bong bóng chat / cửa sổ nổi cướp tiêu điểm (focus)
+        const now = Date.now();
+        if (now < proctorGraceUntil) return;
+
+        // 1. Chuyển tab / ẩn trình duyệt thật sự
         if (document.hidden) {
-          handleProctorViolation("Rời màn hình thi / ẩn trình duyệt");
+          handleProctorViolation("Rời màn hình thi / ẩn trình duyệt", false);
           return;
         }
-        if (!document.hasFocus()) {
-          handleProctorViolation("Mất tiêu điểm màn hình thi (rời cửa sổ hoặc chạm vào màn hình nổi / bong bóng chat)");
-          return;
+
+        // 2. Bắt màn hình nổi / bong bóng chat / cửa sổ nổi cướp focus liên tục >= 1.2 giây
+        // (bỏ qua các dao động focus thoáng qua < 1s khi đóng bàn phím ảo hoặc thông báo hệ thống)
+        if (!document.hasFocus() && !isKeyboardTransitioning()) {
+          if (!lostFocusSince) lostFocusSince = now;
+          if (now - lostFocusSince >= 1200) {
+            handleProctorViolation("Mất tiêu điểm màn hình thi (rời cửa sổ hoặc dùng màn hình nổi / bong bóng chat)", false);
+            return;
+          }
+        } else {
+          lostFocusSince = 0;
         }
+
+        // 3. Bắt chia đôi màn hình / thu nhỏ sang cửa sổ nổi duy trì >= 1 giây
         const screenErr = detectFloatingOrSplitScreen(false);
         if (screenErr) {
-          handleProctorViolation(screenErr);
+          if (!badViewportSince) badViewportSince = now;
+          if (now - badViewportSince >= 1000) {
+            handleProctorViolation(screenErr, false);
+          }
+        } else {
+          badViewportSince = 0;
         }
-      }, 450);
+      }, 400);
     }
 
     function isAnyModalOpen() {
@@ -2888,7 +2939,11 @@
 
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
-        handleProctorViolation("Chuyển sang tab/ứng dụng khác hoặc ẩn trình duyệt", false);
+        setTimeout(() => {
+          if (document.hidden && state.examStarted && !state.submitted && !state.isAdminSession) {
+            handleProctorViolation("Chuyển sang tab/ứng dụng khác hoặc ẩn trình duyệt", false);
+          }
+        }, 250);
       } else if (state.submitted && !state.driveUploaded) {
         // Khi học sinh quay lại tab sau khi bị out, tự động kiểm tra và gửi lại nếu lần gửi trong nền bị trình duyệt tạm dừng
         sendSubmissionToGoogleDrive(false, false);
@@ -2911,11 +2966,12 @@
 
     window.addEventListener("blur", () => {
       if (!state.examStarted || state.submitted || state.isAdminSession) return;
-      setTimeout(() => {
-        if (!document.hasFocus() && state.examStarted && !state.submitted && !state.isAdminSession) {
-          handleProctorViolation("Rời khỏi màn hình thi hoặc chạm vào màn hình nổi / ứng dụng khác", false);
-        }
-      }, 220);
+      if (Date.now() < proctorGraceUntil || isKeyboardTransitioning()) return;
+      if (!lostFocusSince) lostFocusSince = Date.now();
+    });
+
+    window.addEventListener("focus", () => {
+      lostFocusSince = 0;
     });
 
     document.addEventListener("fullscreenchange", () => {
@@ -2924,29 +2980,35 @@
         resetExamScreenBaseline();
         return;
       }
-      if (examEnteredFullscreen && state.examStarted && !state.submitted && !state.isAdminSession) {
-        handleProctorViolation("Thoát chế độ toàn màn hình (nghi vấn mở màn hình nổi / rời bài thi)");
+      if (!isTouchDevice() && examEnteredFullscreen && Date.now() > proctorGraceUntil && state.examStarted && !state.submitted && !state.isAdminSession) {
+        handleProctorViolation("Thoát chế độ toàn màn hình trên máy tính", false);
       }
     });
 
     function scheduleViewportGuardCheck() {
       if (!state.examStarted || state.submitted || state.isAdminSession) return;
+      if (Date.now() < proctorGraceUntil || isKeyboardTransitioning()) return;
       if (resizeCheckTimer) clearTimeout(resizeCheckTimer);
       resizeCheckTimer = setTimeout(() => {
+        if (isKeyboardTransitioning()) return;
         const curLandscape = window.innerWidth > window.innerHeight;
         if (examBaseline && curLandscape !== examBaseline.landscape) {
-          // Xoay ngang/dọc bình thường: chỉ cập nhật chuẩn nếu vẫn toàn màn hình, ngược lại khóa bài ngay
+          // Xoay ngang/dọc bình thường: chỉ cập nhật chuẩn nếu vẫn bình thường
           const errAfterRotate = detectFloatingOrSplitScreen(true);
           if (errAfterRotate) {
-            handleProctorViolation(errAfterRotate);
+            handleProctorViolation(errAfterRotate, false);
           } else {
             resetExamScreenBaseline();
           }
           return;
         }
         const err = detectFloatingOrSplitScreen(false);
-        if (err) handleProctorViolation(err);
-      }, 320);
+        if (err) {
+          if (!badViewportSince) badViewportSince = Date.now();
+        } else {
+          badViewportSince = 0;
+        }
+      }, 600);
     }
 
     window.addEventListener("resize", scheduleViewportGuardCheck);
@@ -4330,6 +4392,7 @@ Lời giải: Sóng ngang có phương dao động vuông góc phương truyền
       renderAll();
       startTimer();
       if (state.examStarted && !state.submitted && !state.isAdminSession) {
+        proctorGraceUntil = Date.now() + 2500;
         resetExamScreenBaseline();
         startProctorMonitor();
       } else if (state.submitted && !state.driveUploaded) {
