@@ -2674,7 +2674,9 @@
       // Yêu cầu toàn màn hình trên PC (tránh Android tự thoát fullscreen khi bật bàn phím gõ bài)
       examEnteredFullscreen = false;
       proctorGraceUntil = Date.now() + 2500;
+      hiddenSince = 0;
       lostFocusSince = 0;
+      badViewportSince = 0;
       try {
         if (!isTouchDevice() && document.documentElement.requestFullscreen) {
           document.documentElement.requestFullscreen().then(() => {
@@ -2695,6 +2697,8 @@
     let resizeCheckTimer = null;
     let proctorGraceUntil = 0;
     let lastEditableBlurTs = 0;
+    let hiddenSince = 0;
+    let hiddenCheckTimer = null;
     let lostFocusSince = 0;
     let badViewportSince = 0;
     const isTouchDevice = () => window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
@@ -2805,6 +2809,11 @@
         clearTimeout(resizeCheckTimer);
         resizeCheckTimer = null;
       }
+      if (hiddenCheckTimer) {
+        clearTimeout(hiddenCheckTimer);
+        hiddenCheckTimer = null;
+      }
+      hiddenSince = 0;
       lostFocusSince = 0;
       badViewportSince = 0;
     }
@@ -2820,35 +2829,39 @@
         const now = Date.now();
         if (now < proctorGraceUntil) return;
 
-        // 1. Chuyển tab / ẩn trình duyệt thật sự
+        // 1. Chuyển tab / chuyển ứng dụng / ẩn trình duyệt (> 1 giây) -> out ngay & chốt điểm
         if (document.hidden) {
-          handleProctorViolation("Rời màn hình thi / ẩn trình duyệt", false);
+          if (!hiddenSince) hiddenSince = now;
+          if (now - hiddenSince > 1000) {
+            handleProctorViolation("Chuyển tab / chuyển ứng dụng / ẩn trình duyệt (> 1 giây)", false);
+          }
           return;
+        } else {
+          hiddenSince = 0;
         }
 
-        // 2. Bắt màn hình nổi / bong bóng chat / cửa sổ nổi cướp focus liên tục >= 1.2 giây
-        // (bỏ qua các dao động focus thoáng qua < 1s khi đóng bàn phím ảo hoặc thông báo hệ thống)
+        // 2. Mở màn hình nổi / bong bóng chat / cửa sổ khác cướp tiêu điểm liên tục >= 2 giây -> out ngay & chốt điểm
         if (!document.hasFocus() && !isKeyboardTransitioning()) {
           if (!lostFocusSince) lostFocusSince = now;
-          if (now - lostFocusSince >= 1200) {
-            handleProctorViolation("Mất tiêu điểm màn hình thi (rời cửa sổ hoặc dùng màn hình nổi / bong bóng chat)", false);
+          if (now - lostFocusSince >= 2000) {
+            handleProctorViolation("Mở màn hình nổi / bong bóng chat / cửa sổ khác cướp tiêu điểm (≥ 2 giây)", false);
             return;
           }
         } else {
           lostFocusSince = 0;
         }
 
-        // 3. Bắt chia đôi màn hình / thu nhỏ sang cửa sổ nổi duy trì >= 1 giây
+        // 3. Kéo chia đôi màn hình / thu nhỏ trình duyệt sang cửa sổ nổi duy trì >= 2 giây -> out ngay & chốt điểm
         const screenErr = detectFloatingOrSplitScreen(false);
         if (screenErr) {
           if (!badViewportSince) badViewportSince = now;
-          if (now - badViewportSince >= 1000) {
-            handleProctorViolation(screenErr, false);
+          if (now - badViewportSince >= 2000) {
+            handleProctorViolation(`${screenErr} (≥ 2 giây)`, false);
           }
         } else {
           badViewportSince = 0;
         }
-      }, 400);
+      }, 300);
     }
 
     function isAnyModalOpen() {
@@ -2939,14 +2952,28 @@
 
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
-        setTimeout(() => {
-          if (document.hidden && state.examStarted && !state.submitted && !state.isAdminSession) {
-            handleProctorViolation("Chuyển sang tab/ứng dụng khác hoặc ẩn trình duyệt", false);
-          }
-        }, 250);
-      } else if (state.submitted && !state.driveUploaded) {
-        // Khi học sinh quay lại tab sau khi bị out, tự động kiểm tra và gửi lại nếu lần gửi trong nền bị trình duyệt tạm dừng
-        sendSubmissionToGoogleDrive(false, false);
+        if (state.examStarted && !state.submitted && !state.isAdminSession && Date.now() >= proctorGraceUntil) {
+          if (!hiddenSince) hiddenSince = Date.now();
+          if (hiddenCheckTimer) clearTimeout(hiddenCheckTimer);
+          hiddenCheckTimer = setTimeout(() => {
+            if (document.hidden && hiddenSince && (Date.now() - hiddenSince > 1000) && state.examStarted && !state.submitted && !state.isAdminSession) {
+              handleProctorViolation("Chuyển tab / chuyển ứng dụng / ẩn trình duyệt (> 1 giây)", false);
+            }
+          }, 1050);
+        }
+      } else {
+        // Nếu quay lại trước 1 giây thì hủy đếm; nếu rời quá 1 giây mà trình duyệt tạm dừng timer trong nền thì chốt ngay khi quay lại
+        const awayMs = hiddenSince ? (Date.now() - hiddenSince) : 0;
+        hiddenSince = 0;
+        if (hiddenCheckTimer) {
+          clearTimeout(hiddenCheckTimer);
+          hiddenCheckTimer = null;
+        }
+        if (awayMs > 1000 && state.examStarted && !state.submitted && !state.isAdminSession) {
+          handleProctorViolation("Chuyển tab / chuyển ứng dụng / ẩn trình duyệt (> 1 giây)", false);
+        } else if (state.submitted && !state.driveUploaded) {
+          sendSubmissionToGoogleDrive(false, false);
+        }
       }
     });
 
@@ -2993,11 +3020,12 @@
         if (isKeyboardTransitioning()) return;
         const curLandscape = window.innerWidth > window.innerHeight;
         if (examBaseline && curLandscape !== examBaseline.landscape) {
-          // Xoay ngang/dọc bình thường: chỉ cập nhật chuẩn nếu vẫn bình thường
+          // Xoay ngang/dọc bình thường: chỉ đánh dấu nghi vấn nếu khung hình bất thường (>= 2s mới khóa)
           const errAfterRotate = detectFloatingOrSplitScreen(true);
           if (errAfterRotate) {
-            handleProctorViolation(errAfterRotate, false);
+            if (!badViewportSince) badViewportSince = Date.now();
           } else {
+            badViewportSince = 0;
             resetExamScreenBaseline();
           }
           return;
