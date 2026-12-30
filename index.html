@@ -1645,7 +1645,7 @@
           settled = true;
           cleanup();
           resolve({ checked: false, alreadySubmitted: false });
-        }, 6500);
+        }, 8000);
 
         function cleanup() {
           clearTimeout(timer);
@@ -1836,14 +1836,59 @@
     }
 
     let isUploadingDrive = false;
+    let driveRetryTimer = null;
+    let driveRetryCountdownInterval = null;
+    const MAX_DRIVE_AUTO_RETRIES = 5;
 
-    async function sendSubmissionToGoogleDrive(isAdminUpdate, isPageUnload) {
+    function clearDriveRetryTimers() {
+      if (driveRetryTimer) { clearTimeout(driveRetryTimer); driveRetryTimer = null; }
+      if (driveRetryCountdownInterval) { clearInterval(driveRetryCountdownInterval); driveRetryCountdownInterval = null; }
+    }
+
+    function scheduleDriveUploadRetry(isAdminUpdate, retryIndex) {
+      clearDriveRetryTimers();
+      if (state.driveUploaded && !isAdminUpdate) return;
+      if (retryIndex > MAX_DRIVE_AUTO_RETRIES) {
+        updateDriveSyncUi("error");
+        return;
+      }
+      // Giãn tải ngẫu nhiên tăng dần để tránh nghẽn 30 kết nối đồng thời của Google Apps Script
+      const ranges = [
+        [2000, 5000],
+        [4000, 8000],
+        [6000, 12000],
+        [10000, 16000],
+        [12000, 20000]
+      ];
+      const [minMs, maxMs] = ranges[Math.min(retryIndex - 1, ranges.length - 1)];
+      const delayMs = Math.floor(minMs + Math.random() * (maxMs - minMs));
+      let remainSec = Math.max(1, Math.ceil(delayMs / 1000));
+
+      updateDriveSyncUi("retrying", "", `⏳ Hệ thống đang đông thí sinh nộp bài — tự động gửi lại lần ${retryIndex}/${MAX_DRIVE_AUTO_RETRIES} sau ${remainSec}s... (Bài làm đã khóa an toàn, vui lòng giữ nguyên màn hình)`);
+      driveRetryCountdownInterval = setInterval(() => {
+        remainSec = Math.max(0, remainSec - 1);
+        if (remainSec > 0) {
+          updateDriveSyncUi("retrying", "", `⏳ Hệ thống đang đông thí sinh nộp bài — tự động gửi lại lần ${retryIndex}/${MAX_DRIVE_AUTO_RETRIES} sau ${remainSec}s... (Bài làm đã khóa an toàn, vui lòng giữ nguyên màn hình)`);
+        }
+      }, 1000);
+
+      driveRetryTimer = setTimeout(() => {
+        clearDriveRetryTimers();
+        if (!state.driveUploaded || isAdminUpdate) {
+          sendSubmissionToGoogleDrive(isAdminUpdate, false, retryIndex);
+        }
+      }, delayMs);
+    }
+
+    async function sendSubmissionToGoogleDrive(isAdminUpdate, isPageUnload, retryIndex) {
       const url = getDriveWebhookUrl();
       if (!url) {
         updateDriveSyncUi("unconfigured");
         return false;
       }
       if (isUploadingDrive && !isPageUnload) return false;
+      if (!isPageUnload) clearDriveRetryTimers();
+      const currentRetry = Number(retryIndex) || 0;
       const payload = buildDriveSubmissionPayload(isAdminUpdate);
       const bodyStr = JSON.stringify(payload);
 
@@ -1863,8 +1908,15 @@
       }
 
       isUploadingDrive = true;
-      updateDriveSyncUi("uploading");
+      updateDriveSyncUi(
+        "uploading",
+        "",
+        currentRetry > 0
+          ? `⏳ Đang tự động gửi lại bài làm lên Google Sheets (lần ${currentRetry}/${MAX_DRIVE_AUTO_RETRIES})...`
+          : "⏳ Đang tự động gửi bài làm lên Google Drive & Sheets của giáo viên..."
+      );
 
+      let uploadSucceeded = false;
       try {
         // Dùng text/plain + credentials: "omit" để tránh CORS preflight và lỗi đa tài khoản Google trên Apps Script
         const resp = await fetch(url, {
@@ -1882,12 +1934,14 @@
           if (data.fileUrl) state.driveFileUrl = data.fileUrl;
           saveState();
           updateDriveSyncUi("success", data.fileUrl || "");
+          uploadSucceeded = true;
           return true;
         }
         if (data && data.duplicate) {
           state.driveUploaded = true;
           saveState();
           updateDriveSyncUi("duplicate");
+          uploadSucceeded = true;
           return true;
         }
         if (data && data.ok === false) {
@@ -1900,6 +1954,7 @@
             state.driveUploaded = true;
             saveState();
             updateDriveSyncUi("success", "");
+            uploadSucceeded = true;
             return true;
           }
           throw new Error("Không nhận được xác nhận từ Google Sheets");
@@ -1922,20 +1977,20 @@
             state.driveUploaded = true;
             saveState();
             updateDriveSyncUi("success", "");
+            uploadSucceeded = true;
             return true;
           }
-          updateDriveSyncUi("error");
-          return false;
-        } catch (err2) {
-          updateDriveSyncUi("error");
-          return false;
-        }
+        } catch (err2) {}
+        return false;
       } finally {
         isUploadingDrive = false;
+        if (!uploadSucceeded && !isPageUnload && (!state.driveUploaded || isAdminUpdate)) {
+          scheduleDriveUploadRetry(isAdminUpdate, currentRetry + 1);
+        }
       }
     }
 
-    function updateDriveSyncUi(status, fileUrl) {
+    function updateDriveSyncUi(status, fileUrl, customText) {
       if (!els.driveSyncBox || !els.driveSyncText) return;
       els.driveSyncBox.className = "p-3 rounded-xl border text-xs sm:text-sm font-medium flex flex-wrap items-center justify-between gap-2";
       els.retryDriveUploadBtn.classList.add("hidden");
@@ -1943,10 +1998,14 @@
 
       if (status === "uploading") {
         els.driveSyncBox.classList.add("bg-blue-50", "border-blue-200", "text-blue-800");
-        els.driveSyncText.textContent = "⏳ Đang tự động gửi bài làm lên Google Drive của giáo viên...";
+        els.driveSyncText.textContent = customText || "⏳ Đang tự động gửi bài làm lên Google Drive của giáo viên...";
+      } else if (status === "retrying") {
+        els.driveSyncBox.classList.add("bg-amber-50", "border-amber-200", "text-amber-900");
+        els.driveSyncText.textContent = customText || "⏳ Hệ thống đang xếp hàng tự động gửi lại lên Google Sheets...";
+        els.retryDriveUploadBtn.classList.remove("hidden");
       } else if (status === "success") {
         els.driveSyncBox.classList.add("bg-emerald-50", "border-emerald-200", "text-emerald-800");
-        els.driveSyncText.textContent = "✅ Đã lưu bài làm thành công lên Google Drive của giáo viên!";
+        els.driveSyncText.textContent = "✅ Đã lưu bài làm thành công lên Google Drive & Sheets của giáo viên!";
         if (fileUrl && state.isAdminSession) {
           els.driveFileLink.href = fileUrl;
           els.driveFileLink.classList.remove("hidden");
@@ -1959,7 +2018,7 @@
         els.driveSyncText.textContent = "⚠️ Bài làm đã lưu trên thiết bị. Giáo viên chưa gắn link Google Apps Script (driveWebhookUrl) để tự động đẩy về Google Drive.";
       } else {
         els.driveSyncBox.classList.add("bg-rose-50", "border-rose-200", "text-rose-800");
-        els.driveSyncText.textContent = "❌ Không gửi được lên Google Drive (kiểm tra mạng Wi-Fi / 4G rồi bấm gửi lại).";
+        els.driveSyncText.textContent = "❌ Chưa gửi được lên Google Sheets (kiểm tra mạng Wi-Fi / 4G rồi bấm gửi lại).";
         els.retryDriveUploadBtn.classList.remove("hidden");
       }
     }
@@ -2031,8 +2090,8 @@
         if (state.leftSec % 5 === 0) saveState();
         if (state.leftSec === 0) {
           clearInterval(timerInterval);
-          showToast("Hết giờ! Hệ thống tự động nộp bài.");
-          finalizeSubmit();
+          showToast("Hết giờ! Hệ thống tự động khóa và nộp bài.");
+          finalizeSubmit(true);
         }
       }, 1000);
     }
@@ -2546,7 +2605,7 @@
       els.submitModal.classList.remove("hidden");
     }
 
-    function finalizeSubmit() {
+    function finalizeSubmit(isAutoTimeout) {
       if (state.submitted) return;
       stopProctorMonitor();
       state.submitted = true;
@@ -2574,8 +2633,19 @@
       saveState();
       renderAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
-      showToast("Đã nộp bài và khóa xem lại! Đang gửi bài làm lên Google Drive...");
-      sendSubmissionToGoogleDrive(false);
+      showToast("Đã nộp bài và khóa xem lại! Đang gửi bài làm lên Google Sheets...");
+      if (isAutoTimeout === true) {
+        // Khi hết giờ đồng loạt: giãn ngẫu nhiên 0.5 - 6.5 giây để tránh 100+ HS gửi cùng 1 tích tắc
+        const jitterMs = Math.floor(500 + Math.random() * 6000);
+        const waitSec = Math.max(1, Math.ceil(jitterMs / 1000));
+        updateDriveSyncUi("retrying", "", `⏳ Hết giờ — đang xếp hàng gửi bài lên Google Sheets sau ${waitSec}s để tránh nghẽn mạng... (Bài đã khóa an toàn)`);
+        clearDriveRetryTimers();
+        driveRetryTimer = setTimeout(() => {
+          sendSubmissionToGoogleDrive(false, false, 0);
+        }, jitterMs);
+      } else {
+        sendSubmissionToGoogleDrive(false, false, 0);
+      }
       try {
         if (document.fullscreenElement && document.exitFullscreen) {
           document.exitFullscreen().catch(() => {});
@@ -3232,13 +3302,16 @@
     // Submit & Warning Modals
     els.submitBtn.addEventListener("click", openSubmitModal);
     els.cancelSubmitBtn.addEventListener("click", () => els.submitModal.classList.add("hidden"));
-    els.confirmSubmitBtn.addEventListener("click", finalizeSubmit);
+    els.confirmSubmitBtn.addEventListener("click", () => finalizeSubmit(false));
     els.ackWarningBtn.addEventListener("click", () => els.warningModal.classList.add("hidden"));
     els.kickedCloseBtn.addEventListener("click", () => {
       els.kickedModal.classList.add("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
-    els.retryDriveUploadBtn.addEventListener("click", () => sendSubmissionToGoogleDrive(false));
+    els.retryDriveUploadBtn.addEventListener("click", () => {
+      clearDriveRetryTimers();
+      sendSubmissionToGoogleDrive(false, false, 0);
+    });
 
     // Teacher / Admin PIN Authentication
     let pendingAdminAction = null;
