@@ -142,9 +142,9 @@
       <div class="bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-500 px-5 py-4 text-white flex items-center justify-between gap-3">
         <div class="min-w-0">
           <div class="text-[11px] font-semibold uppercase tracking-wider opacity-95">Đề ôn tập Cuối học kỳ 1 • Năm học 2026 – 2027</div>
-          <h2 class="text-base sm:text-xl font-extrabold mt-0.5 leading-tight">ÔN TẬP CUỐI HỌC KỲ 1 — VẬT LÍ 11</h2>
+          <h2 id="startExamHeading" class="text-base sm:text-xl font-extrabold mt-0.5 leading-tight">ÔN TẬP CUỐI HỌC KỲ 1 — VẬT LÍ 11</h2>
         </div>
-        <div class="w-12 h-11 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center font-extrabold text-xs shrink-0 shadow-xs">
+        <div id="startExamBadge" class="w-12 h-11 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center font-extrabold text-xs shrink-0 shadow-xs">
           VL11
         </div>
       </div>
@@ -575,11 +575,11 @@
     <div class="max-w-[1440px] mx-auto px-3 sm:px-5 min-h-[58px] py-2 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
         <div class="px-2 h-9 sm:h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white font-extrabold flex flex-col items-center justify-center leading-none shrink-0 shadow-sm">
-          <span class="text-[11px] sm:text-xs tracking-wide">VL11</span>
+          <span id="headerGradeBadge" class="text-[11px] sm:text-xs tracking-wide">VL11</span>
           <span class="text-[8px] sm:text-[9px] font-semibold tracking-wider opacity-95">HK1</span>
         </div>
         <div class="min-w-0">
-          <h1 class="text-xs sm:text-sm md:text-base font-bold text-slate-900 leading-tight line-clamp-1">ÔN TẬP CUỐI HK1 — VẬT LÍ 11</h1>
+          <h1 id="headerExamHeading" class="text-xs sm:text-sm md:text-base font-bold text-slate-900 leading-tight line-clamp-1">ÔN TẬP CUỐI HK1 — VẬT LÍ 11</h1>
           <div class="flex items-center gap-2 text-[11px] text-slate-500">
             <span id="candidateBadge" class="truncate font-medium text-slate-700">Chưa đăng nhập</span>
             <span id="saveStatus" class="hidden xl:inline-flex items-center text-emerald-600 font-medium whitespace-nowrap shrink-0">• Đã lưu tạm</span>
@@ -1383,6 +1383,10 @@
       startExamQCount: document.getElementById("startExamQCount"),
       startExamDuration: document.getElementById("startExamDuration"),
       startExamTitleBox: document.getElementById("startExamTitleBox"),
+      startExamHeading: document.getElementById("startExamHeading"),
+      startExamBadge: document.getElementById("startExamBadge"),
+      headerGradeBadge: document.getElementById("headerGradeBadge"),
+      headerExamHeading: document.getElementById("headerExamHeading"),
       candidateNameInput: document.getElementById("candidateNameInput"),
       candidateClassInput: document.getElementById("candidateClassInput"),
       startRetakeApprovedBox: document.getElementById("startRetakeApprovedBox"),
@@ -2130,9 +2134,21 @@
       if (els.sectionTabsBar) els.sectionTabsBar.classList.toggle("hidden", hideExamForStudent);
       if (els.mobileBottomBar) els.mobileBottomBar.classList.toggle("hidden", hideExamForStudent);
       if (hideExamForStudent) {
-        els.calcWidget.classList.add("hidden");
-        els.scratchWidget.classList.add("hidden");
+        if (els.calcPanel) els.calcPanel.classList.add("hidden");
+        if (els.scratchPanel) els.scratchPanel.classList.add("hidden");
         closeMobilePalette();
+      }
+
+      // Tự động nhận diện khối lớp (Vật lí 10 / 11 / 12) từ đề đang mở
+      const gradeDetectSrc = `${exam.grade || ""} ${exam.title || ""} ${activeExamId || ""} ${location.search || ""}`;
+      const gradeMatch = gradeDetectSrc.match(/(?:vật\s*l[íi]\s*|vat[_ ]?li[_ ]?|grade["']?\s*[:=]\s*|^|\b)(10|11|12)\b/i);
+      const detectedGrade = exam.grade || (gradeMatch ? gradeMatch[1] : "11");
+      if (els.startExamHeading) els.startExamHeading.textContent = `ÔN TẬP CUỐI HỌC KỲ 1 — VẬT LÍ ${detectedGrade}`;
+      if (els.startExamBadge) els.startExamBadge.textContent = `VL${detectedGrade}`;
+      if (els.headerGradeBadge) els.headerGradeBadge.textContent = `VL${detectedGrade}`;
+      if (els.headerExamHeading) els.headerExamHeading.textContent = `ÔN TẬP CUỐI HK1 — VẬT LÍ ${detectedGrade}`;
+      if (els.candidateClassInput && !els.candidateClassInput.value) {
+        els.candidateClassInput.placeholder = `VD: ${detectedGrade}A1`;
       }
 
       if (state.violations > 0) {
@@ -3920,7 +3936,8 @@ Lời giải: Sóng ngang có phương dao động vuông góc phương truyền
           });
         });
 
-        return { title, durationMinutes, sections: outSections, questions: outQuestions };
+        const grade = meta.grade || null;
+        return { title, grade, durationMinutes, sections: outSections, questions: outQuestions };
       }
       return data;
     }
